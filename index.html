@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BARM & KBMS — Universo Neón para Ti</title>
+  <title>BARM &amp; KBMS — Universo Neón para Ti</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,9 +30,6 @@
     };
   </script>
   <style>
-    /* =========================================
-       VARIABLES Y ESTILOS BASE OSCUROS / NEÓN
-       ========================================= */
     :root {
       --bg-void: #07030d;
       --bg-abyss: #120624;
@@ -40,7 +37,7 @@
       --neon-violet: #c084fc;
       --neon-magenta: #e879f9;
       --neon-pink: #f472b6;
-      --glass-bg: rgba(18, 6, 36, 0.72);
+      --glass-bg: rgba(18, 6, 36, 0.76);
       --glass-border: rgba(192, 132, 252, 0.28);
     }
 
@@ -67,7 +64,6 @@
       min-height: 100vh;
     }
 
-    /* Scrollbar sutil neón */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -99,7 +95,7 @@
        ========================================= */
     .hero-stage {
       position: relative;
-      min-height: 540px;
+      min-height: 620px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -112,11 +108,10 @@
 
     @media (min-width: 768px) {
       .hero-stage {
-        min-height: 620px;
+        min-height: 700px;
       }
     }
 
-    /* Canvas de corazones cayendo */
     #fallingHeartsCanvas {
       position: absolute;
       inset: 0;
@@ -126,56 +121,56 @@
       z-index: 2;
     }
 
-    /* Contenedor de frases formando corazón alrededor de las letras 3D */
     .heart-phrases-ring {
       position: relative;
       width: 100%;
-      max-width: 780px;
-      height: 440px;
+      max-width: 940px;
+      height: 560px;
       z-index: 6;
       pointer-events: none;
     }
 
     @media (min-width: 768px) {
       .heart-phrases-ring {
-        height: 510px;
+        height: 640px;
       }
     }
 
     .heart-phrase-node {
       position: absolute;
-      transform: translate(-50%, -50%) scale(0.75);
+      transform: translate(-50%, -50%) scale(0.84);
       opacity: 0;
-      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), text-shadow 0.4s ease;
-      font-size: 0.68rem;
+      transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.45s ease;
+      font-size: 0.66rem;
       font-weight: 600;
-      letter-spacing: 0.02em;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(18, 6, 36, 0.78);
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+      padding: 5px 10px;
+      border-radius: 14px;
+      background: rgba(18, 6, 36, 0.88);
       border: 1px solid rgba(232, 121, 249, 0.45);
       color: #fdf4ff;
       text-shadow: 0 0 8px rgba(232, 121, 249, 0.85), 0 0 16px rgba(168, 85, 247, 0.7);
       box-shadow: 0 0 14px rgba(168, 85, 247, 0.35);
-      white-space: nowrap;
-      max-width: 145px;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: normal;
+      text-align: center;
+      width: max-content;
+      max-width: 155px;
     }
 
     @media (min-width: 640px) {
       .heart-phrase-node {
-        font-size: 0.78rem;
-        padding: 5px 12px;
-        max-width: 190px;
+        font-size: 0.76rem;
+        padding: 6px 12px;
+        max-width: 210px;
       }
     }
 
     @media (min-width: 900px) {
       .heart-phrase-node {
-        font-size: 0.86rem;
+        font-size: 0.84rem;
         padding: 6px 14px;
-        max-width: 230px;
+        max-width: 255px;
       }
     }
 
@@ -186,28 +181,26 @@
 
     .heart-phrase-node.latest {
       border-color: #f472b6;
-      background: rgba(88, 28, 135, 0.78);
-      box-shadow: 0 0 22px rgba(244, 114, 182, 0.8), 0 0 35px rgba(168, 85, 247, 0.7);
-      transform: translate(-50%, -50%) scale(1.08);
+      background: rgba(88, 28, 135, 0.9);
+      box-shadow: 0 0 22px rgba(244, 114, 182, 0.85), 0 0 35px rgba(168, 85, 247, 0.75);
+      transform: translate(-50%, -50%) scale(1.06);
       z-index: 9;
     }
 
-    /* Centro con llamas/fuego y letras 3D BARM & KBMS */
     .fire-3d-core {
       position: absolute;
       left: 50%;
-      top: 50%;
+      top: 52%;
       transform: translate(-50%, -50%);
       z-index: 5;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 18px 22px;
+      padding: 16px 20px;
       border-radius: 36px;
     }
 
-    /* Halo de fuego animado rodeando las letras */
     .fire-aura {
       position: absolute;
       inset: -18px -22px;
@@ -236,7 +229,6 @@
       }
     }
 
-    /* Lenguas de fuego decorativas alrededor del marco de las letras */
     .flame-tongue {
       position: absolute;
       bottom: -8px;
@@ -266,7 +258,6 @@
       }
     }
 
-    /* Extrusión / profundidad 3D de BARM & KBMS */
     .title-3d-barm-kbms {
       font-family: 'Cinzel Decorative', serif;
       font-weight: 900;
@@ -296,6 +287,97 @@
       50% {
         transform: rotateX(12deg) rotateY(4deg) translateY(-6px);
       }
+    }
+
+    /* =========================================
+       SECCIÓN 2: SOBRES CERRADOS Y ANIMACIÓN DE ABRIR/CERRAR
+       ========================================= */
+    .envelope-card {
+      position: relative;
+      border-radius: 22px;
+      background: linear-gradient(155deg, rgba(38, 12, 74, 0.92), rgba(16, 5, 34, 0.96));
+      border: 1.5px solid rgba(192, 132, 252, 0.35);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), inset 0 0 18px rgba(168, 85, 247, 0.14);
+      padding: 18px 14px 16px;
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+      overflow: hidden;
+    }
+
+    .envelope-card:hover {
+      transform: translateY(-5px) scale(1.02);
+      border-color: #f472b6;
+      box-shadow: 0 14px 32px rgba(168, 85, 247, 0.38), 0 0 22px rgba(232, 121, 249, 0.3);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 52px;
+      background: linear-gradient(180deg, rgba(168, 85, 247, 0.36), rgba(232, 121, 249, 0.14));
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      border-bottom: 1px solid rgba(232, 121, 249, 0.35);
+      transform-origin: top center;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .envelope-card.opening .envelope-flap {
+      transform: rotateX(165deg);
+      opacity: 0.25;
+    }
+
+    .envelope-card.is-active {
+      border-color: #f472b6;
+      box-shadow: 0 0 26px rgba(232, 121, 249, 0.55);
+    }
+
+    .letter-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(5, 2, 10, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s ease;
+    }
+
+    .letter-modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .letter-sheet {
+      width: 100%;
+      max-width: 740px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 28px;
+      background: linear-gradient(160deg, rgba(25, 8, 52, 0.97), rgba(10, 3, 22, 0.99));
+      border: 1.5px solid rgba(232, 121, 249, 0.5);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(168, 85, 247, 0.35);
+      transform: translateY(26px) scale(0.92) rotateX(12deg);
+      opacity: 0;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+    }
+
+    .letter-modal-backdrop.open .letter-sheet {
+      transform: translateY(0) scale(1) rotateX(0deg);
+      opacity: 1;
+    }
+
+    .letter-modal-backdrop.closing .letter-sheet {
+      transform: translateY(28px) scale(0.86) rotateX(-16deg);
+      opacity: 0;
+      transition: transform 0.34s cubic-bezier(0.55, 0.06, 0.68, 0.19), opacity 0.3s ease;
     }
 
     /* =========================================
@@ -375,7 +457,6 @@
       background: rgba(88, 28, 135, 0.35);
     }
 
-    /* Navegación activa */
     .nav-btn.active {
       background: linear-gradient(135deg, #9333ea, #db2777);
       color: #ffffff;
@@ -405,7 +486,6 @@
         </div>
       </button>
 
-      <!-- Navegación en pantallas medianas y grandes -->
       <nav aria-label="Secciones principales" class="hidden md:flex items-center gap-1.5 lg:gap-2">
         <button data-nav="portada" onclick="switchSection('portada')" class="nav-btn active px-3.5 py-2 rounded-xl text-xs lg:text-sm font-medium border border-purple-400/25 text-purple-200 hover:bg-purple-500/20 transition">
           1. Portada 3D
@@ -424,7 +504,6 @@
         </button>
       </nav>
 
-      <!-- Acceso rápido al contador en móvil/escritorio -->
       <button onclick="switchSection('conteo')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-purple-950/80 border border-fuchsia-400/40 text-fuchsia-200 hover:bg-purple-900/80 transition flex items-center gap-1.5">
         <span>⏱️</span>
         <span id="headerDaysBadge">18/10/2025</span>
@@ -465,7 +544,6 @@
 
     <!-- =======================================================
          SECCIÓN 1: PORTADA 3D "BARM & KBMS"
-         Letras 3D + Corazones cayendo + Fuego + Frases en corazón
          ======================================================= -->
     <section id="section-portada" class="app-section space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-1">
@@ -478,7 +556,6 @@
           </h1>
         </div>
 
-        <!-- Controles de la animación de frases en forma de corazón -->
         <div class="flex flex-wrap items-center gap-2">
           <button id="togglePhrasesBtn" onclick="toggleHeartPhrasesLoop()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-purple-900/70 hover:bg-purple-800/80 border border-purple-400/40 text-purple-100 transition">
             ⏸️ Pausar frases
@@ -489,17 +566,12 @@
         </div>
       </div>
 
-      <!-- Escenario principal 3D -->
       <div class="hero-stage p-3 sm:p-6">
-        <!-- Canvas de corazones cayendo -->
         <canvas id="fallingHeartsCanvas"></canvas>
 
-        <!-- Anillo de frases que van apareciendo formando un corazón alrededor de las letras -->
         <div id="heartPhrasesRing" class="heart-phrases-ring" aria-live="polite">
-          <!-- Letras 3D centrales rodeadas de fuego -->
           <div class="fire-3d-core">
             <div class="fire-aura"></div>
-            <!-- Lenguas de fuego animadas -->
             <span class="flame-tongue" style="left: 6%; --dur: 1.05s;"></span>
             <span class="flame-tongue" style="left: 18%; height: 64px; --dur: 1.25s;"></span>
             <span class="flame-tongue" style="left: 32%; height: 70px; --dur: 0.95s;"></span>
@@ -511,116 +583,104 @@
             <p class="text-[10px] sm:text-xs uppercase tracking-[0.28em] text-fuchsia-200/90 mb-1.5 font-semibold">
               Eternamente Juntos
             </p>
-            <div class="title-3d-barm-kbms text-2xl sm:text-4xl md:text-5xl px-2">
+            <div class="title-3d-barm-kbms text-xl sm:text-3xl md:text-4xl px-2">
               BARM &amp; KBMS
             </div>
             <p class="text-[11px] sm:text-xs text-purple-200/90 mt-2 font-medium">
               🔥 Arde nuestro amor · 💜 Siempre tú y yo
             </p>
           </div>
-          <!-- Aquí JavaScript inyecta las frases posicionadas en forma de corazón -->
         </div>
       </div>
 
-      <!-- Tarjeta informativa debajo del escenario 3D -->
       <div class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div class="space-y-1">
           <p id="activePhraseBanner" class="text-sm sm:text-base font-medium text-fuchsia-200">
-            ✨ Observa cómo cada frase dibuja un corazón alrededor de BARM &amp; KBMS...
+            ✨ Cada frase aparece cada 7.5 segundos formando un corazón alrededor de BARM &amp; KBMS...
           </p>
           <p class="text-xs text-purple-300/80">
-            Consejo: mueve el cursor o desliza en tu pantalla y explora las demás secciones desde el menú.
+            Todos los textos se muestran completos y adaptados tanto para celular como para laptop.
           </p>
         </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <button onclick="switchSection('cartas')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-purple-900/70 hover:bg-purple-800/80 border border-purple-400/40 text-white transition">
-            Ver 10 Cartas →
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- =======================================================
-         SECCIÓN 2: 10 CARTAS INTERACTIVAS Y EDITABLES
-         ======================================================= -->
-    <section id="section-cartas" class="app-section hidden space-y-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-purple-900/60 border border-fuchsia-400/40 text-fuchsia-200">
-            Sección 2 · 10 Cartas para Ti
-          </span>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-2 neon-text-glow">
-            Diez Cartas Nacidas del Corazón
-          </h2>
-          <p class="text-sm text-purple-300/85 mt-1">
-            Selecciona cualquiera de las 10 cartas para leerla o personalízala y guárdala en tu navegador.
-          </p>
-        </div>
-
-        <button onclick="resetLettersToDefault()" class="self-start md:self-auto px-3.5 py-2 rounded-xl text-xs font-semibold bg-purple-950/80 hover:bg-purple-900/80 border border-purple-400/35 text-purple-200 transition">
-          ↺ Restaurar cartas originales
+        <button onclick="switchSection('cartas')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-purple-900/70 hover:bg-purple-800/80 border border-purple-400/40 text-white transition shrink-0">
+          Ver 10 Cartas →
         </button>
       </div>
-
-      <!-- Selector de las 10 cartas -->
-      <div id="lettersSelectorGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-3">
-        <!-- Generado dinámicamente por JS -->
-      </div>
-
-      <!-- Visor / Editor de la carta seleccionada -->
-      <div id="letterViewerCard" class="glass-panel rounded-3xl p-5 sm:p-8 border border-fuchsia-400/35 space-y-5">
-        <!-- Generado dinámicamente por JS -->
-      </div>
     </section>
 
     <!-- =======================================================
-         SECCIÓN 3: LIBRO INTERACTIVO DE HISTORIA
+         SECCIÓN 2: 10 CARTAS CERRADAS CON ANIMACIÓN ABRIR / CERRAR (X)
          ======================================================= -->
-    <section id="section-libro" class="app-section hidden space-y-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-purple-900/60 border border-fuchsia-400/40 text-fuchsia-200">
-            Sección 3 · Nuestro Libro
-          </span>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-2 neon-text-glow">
-            Libro de BARM &amp; KBMS
-          </h2>
-          <p class="text-sm text-purple-300/85 mt-1">
-            Pasa las páginas hacia adelante o atrás, o edita cualquier capítulo para guardar tus propios recuerdos.
-          </p>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <button onclick="toggleEditBookPage()" id="editBookBtn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-purple-900/70 hover:bg-purple-800/80 border border-purple-400/40 text-purple-100 transition">
-            ✏️ Editar página
-          </button>
-          <button onclick="resetBookToDefault()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-purple-950/80 hover:bg-purple-900/80 border border-purple-400/35 text-purple-200 transition">
-            ↺ Original
-          </button>
-        </div>
+    <section id="section-cartas" class="app-section hidden space-y-6">
+      <div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-purple-900/60 border border-fuchsia-400/40 text-fuchsia-200">
+          Sección 2 · 10 Sobres para Ti
+        </span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-2 neon-text-glow">
+          Diez Cartas Cerradas para Abrir
+        </h2>
+        <p class="text-sm text-purple-300/85 mt-1">
+          Las 10 cartas empiezan cerradas como sobres. Tócalas para abrirlas con animación y usa la <strong>(X)</strong> para cerrarlas.
+        </p>
       </div>
 
-      <!-- Cuerpo del libro -->
-      <div class="glass-panel rounded-3xl p-5 sm:p-8 border border-purple-400/35 relative overflow-hidden">
-        <!-- Decoración lateral estilo lomo de libro -->
-        <div class="hidden sm:block absolute inset-y-0 left-0 w-3 bg-gradient-to-b from-purple-700 via-fuchsia-600 to-pink-600 opacity-80"></div>
+      <div id="lettersSelectorGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4"></div>
+    </section>
 
-        <div id="bookPageContainer" class="sm:pl-4 book-page-enter space-y-5">
-          <!-- Contenido de página generado por JS -->
+    <!-- Modal / Hoja de carta abierta con botón (X) y animación de cierre -->
+    <div id="letterModalBackdrop" class="letter-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalLetterTitle" onclick="handleBackdropClose(event)">
+      <div id="letterSheet" class="letter-sheet p-5 sm:p-8 space-y-5 relative">
+        <div class="flex items-start justify-between gap-4 border-b border-purple-400/25 pb-4">
+          <div>
+            <span id="modalLetterBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-fuchsia-950/90 border border-fuchsia-400/45 text-fuchsia-200">
+              💌 Carta #1 · Abierta
+            </span>
+            <h3 id="modalLetterTitle" class="font-serif text-xl sm:text-2xl font-bold text-white mt-2"></h3>
+          </div>
+          <button
+            type="button"
+            onclick="closeLetterWithAnimation()"
+            aria-label="Cerrar carta"
+            class="w-10 h-10 rounded-full bg-purple-950/90 hover:bg-pink-600/80 border border-fuchsia-400/50 text-white font-bold text-base flex items-center justify-center transition shrink-0 shadow-lg"
+          >
+            ✕
+          </button>
         </div>
 
-        <!-- Controles inferiores del libro -->
+        <div id="letterModalBody" class="space-y-4"></div>
+      </div>
+    </div>
+
+    <!-- =======================================================
+         SECCIÓN 3: LIBRO INTERACTIVO CON ESPACIO DE IMAGEN POR CAPÍTULO
+         ======================================================= -->
+    <section id="section-libro" class="app-section hidden space-y-6">
+      <div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-purple-900/60 border border-fuchsia-400/40 text-fuchsia-200">
+          Sección 3 · Nuestro Libro
+        </span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-2 neon-text-glow">
+          Libro de BARM &amp; KBMS
+        </h2>
+        <p class="text-sm text-purple-300/85 mt-1">
+          Cada capítulo muestra su recuerdo y su fotografía desde tu carpeta <code class="text-fuchsia-300">img/</code>.
+        </p>
+      </div>
+
+      <div class="glass-panel rounded-3xl p-5 sm:p-8 border border-purple-400/35 relative overflow-hidden">
+        <div class="hidden sm:block absolute inset-y-0 left-0 w-3 bg-gradient-to-b from-purple-700 via-fuchsia-600 to-pink-600 opacity-80"></div>
+
+        <div id="bookPageContainer" class="sm:pl-4 book-page-enter space-y-5"></div>
+
         <div class="sm:pl-4 mt-7 pt-5 border-t border-purple-400/20 flex flex-wrap items-center justify-between gap-3">
           <button id="prevPageBtn" onclick="changeBookPage(-1)" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-purple-900/75 hover:bg-purple-800 border border-purple-400/40 text-white disabled:opacity-40 disabled:pointer-events-none transition">
-            ← Página anterior
+            ← Capítulo anterior
           </button>
 
-          <div id="bookPageDots" class="flex items-center gap-1.5 flex-wrap justify-center">
-            <!-- Puntos indicadores de página -->
-          </div>
+          <div id="bookPageDots" class="flex items-center gap-1.5 flex-wrap justify-center"></div>
 
           <button id="nextPageBtn" onclick="changeBookPage(1)" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white disabled:opacity-40 disabled:pointer-events-none transition">
-            Siguiente página →
+            Siguiente capítulo →
           </button>
         </div>
       </div>
@@ -642,7 +702,6 @@
         </p>
       </div>
 
-      <!-- Contador en tiempo real -->
       <div class="glass-panel rounded-3xl p-5 sm:p-8 border border-fuchsia-400/35">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6">
           <div>
@@ -678,7 +737,6 @@
         </div>
       </div>
 
-      <!-- Calendario / Línea de tiempo por meses -->
       <div class="space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
           <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">
@@ -689,18 +747,14 @@
           </p>
         </div>
 
-        <div id="monthsCalendarGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <!-- Generado dinámicamente por JS -->
-        </div>
+        <div id="monthsCalendarGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
-        <div id="selectedMonthDetail" class="glass-panel rounded-2xl p-5 border border-fuchsia-400/35 text-sm text-purple-100">
-          <!-- Detalle del mes seleccionado -->
-        </div>
+        <div id="selectedMonthDetail" class="glass-panel rounded-2xl p-5 border border-fuchsia-400/35 text-sm text-purple-100"></div>
       </div>
     </section>
 
     <!-- =======================================================
-         SECCIÓN 5: MOSAICO CORAZÓN FINAL DE CUADROS GRANDES
+         SECCIÓN 5: MOSAICO CORAZÓN + CASILLA "Hasta que te encontre"
          ======================================================= -->
     <section id="section-mosaico" class="app-section hidden space-y-6">
       <div class="text-center max-w-2xl mx-auto">
@@ -715,13 +769,9 @@
         </p>
       </div>
 
-      <!-- Cuadrícula de cuadros grandes formando un corazón -->
       <div class="glass-panel rounded-3xl p-4 sm:p-7 border border-fuchsia-400/35">
-        <div id="mosaicHeartGrid" class="mosaic-heart-grid" role="group" aria-label="Mosaico en forma de corazón">
-          <!-- Generado por JS -->
-        </div>
+        <div id="mosaicHeartGrid" class="mosaic-heart-grid" role="group" aria-label="Mosaico en forma de corazón"></div>
 
-        <!-- Mensaje revelado al interactuar con un cuadro -->
         <div id="mosaicMessageBox" class="mt-6 rounded-2xl bg-purple-950/80 border border-fuchsia-400/45 p-4 sm:p-5 text-center transition-all">
           <p class="text-xs uppercase tracking-widest text-fuchsia-300 font-semibold mb-1">
             Recuerdo Seleccionado
@@ -732,93 +782,50 @@
         </div>
       </div>
 
-      <!-- Casilla especial debajo del corazón de mosaico: "Hasta que te encontre" -->
-      <div class="glass-panel rounded-3xl p-5 sm:p-8 border border-fuchsia-400/45 shadow-lg shadow-purple-900/40 space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-purple-400/25 pb-4">
-          <div>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-fuchsia-950/80 border border-fuchsia-400/40 text-fuchsia-200 mb-2">
-              🎬 Video Especial · BARM &amp; KBMS
-            </span>
-            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white neon-text-glow">
-              Hasta que te encontre
-            </h3>
-          </div>
-
-          <label class="cursor-pointer inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white shadow-lg shadow-fuchsia-600/30 transition self-start sm:self-auto">
-            <span>📁 Cargar video editado</span>
-            <input
-              id="customVideoInput"
-              type="file"
-              accept="video/*"
-              onchange="handleCustomVideoUpload(event)"
-              class="hidden"
-            />
-          </label>
+      <!-- =====================================================================
+           👇 AQUÍ VA TU VIDEO EDITADO DEL REPOSITORIO 👇
+           1. Sube tu archivo de video (ej. hasta-que-te-encontre.mp4) a tu repositorio.
+           2. Cambia src="hasta-que-te-encontre.mp4" por la ruta/nombre exacto de tu video.
+           (Si lo guardas en una carpeta llamada videos, pon: src="videos/hasta-que-te-encontre.mp4")
+           ===================================================================== -->
+      <div class="glass-panel rounded-3xl p-5 sm:p-8 border border-fuchsia-400/45 shadow-lg shadow-purple-900/40 space-y-4">
+        <div class="border-b border-purple-400/25 pb-3">
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white neon-text-glow">
+            Hasta que te encontre
+          </h3>
         </div>
 
-        <!-- Contenedor responsivo del video -->
-        <div class="relative rounded-2xl overflow-hidden bg-black/90 border border-purple-400/35 shadow-inner">
-          <!-- Placeholder visual cuando aún no se ha cargado o encontrado tu-video.mp4 -->
-          <div id="videoPlaceholderOverlay" class="flex flex-col items-center justify-center text-center p-6 sm:p-10 min-h-[240px] sm:min-h-[340px] bg-gradient-to-br from-purple-950/75 via-black to-fuchsia-950/60">
-            <div class="w-16 h-16 rounded-2xl bg-purple-900/60 border border-fuchsia-400/50 flex items-center justify-center text-3xl mb-3 shadow-lg shadow-fuchsia-500/30">
-              🎞️
-            </div>
-            <p class="font-serif text-lg sm:text-xl font-bold text-white neon-text-glow">
-              Hasta que te encontre
-            </p>
-            <p id="videoStatusText" class="text-xs sm:text-sm text-purple-200/85 max-w-md mt-2 leading-relaxed">
-              Coloca tu archivo junto al HTML con el nombre <code class="px-1.5 py-0.5 rounded bg-purple-900/80 text-fuchsia-200">tu-video.mp4</code> o toca <strong>“Cargar video editado”</strong> para verlo aquí mismo.
-            </p>
-          </div>
-
-          <!-- Etiqueta de video lista para tu archivo editado -->
+        <div class="rounded-2xl overflow-hidden bg-black/90 border border-fuchsia-400/35 shadow-inner">
           <video
-            id="specialLoveVideo"
-            src="tu-video.mp4"
+            id="hastaQueTeEncontreVideo"
+            src="hasta-que-te-encontre.mp4"
             controls
             playsinline
             preload="metadata"
-            onloadeddata="onSpecialVideoLoaded()"
-            onerror="onSpecialVideoError()"
-            class="hidden w-full max-h-[520px] mx-auto bg-black object-contain"
+            class="w-full max-h-[540px] object-contain bg-black"
           >
             Tu navegador no soporta la reproducción de video HTML5.
           </video>
         </div>
-      </div>
-
-      <!-- Cierre romántico final -->
-      <div class="glass-panel rounded-3xl p-6 sm:p-8 text-center border border-purple-400/35 space-y-3">
-        <p class="font-display text-lg sm:text-2xl font-bold text-white neon-text-glow">
-          BARM &amp; KBMS
-        </p>
-        <p class="text-sm sm:text-base text-purple-200/90 max-w-xl mx-auto leading-relaxed">
-          Gracias por cada risa, cada abrazo y cada día compartido desde aquel 18 de octubre de 2025. Este espacio neón es solo un reflejo de todo lo que siento por ti.
-        </p>
       </div>
     </section>
 
   </main>
 
   <script>
-    /* =====================================================================
+    /* =========================================================
        1. NAVEGACIÓN ENTRE LAS 5 SECCIONES
-       ===================================================================== */
-    const VALID_SECTIONS = ['portada', 'cartas', 'libro', 'conteo', 'mosaico'];
-
+       ========================================================= */
     function switchSection(sectionId) {
-      if (!VALID_SECTIONS.includes(sectionId)) return;
-
-      document.querySelectorAll('.app-section').forEach((sec) => {
+      document.querySelectorAll('.app-section').forEach(sec => {
         sec.classList.add('hidden');
       });
-
       const target = document.getElementById(`section-${sectionId}`);
       if (target) {
         target.classList.remove('hidden');
       }
 
-      document.querySelectorAll('.nav-btn').forEach((btn) => {
+      document.querySelectorAll('[data-nav]').forEach(btn => {
         if (btn.getAttribute('data-nav') === sectionId) {
           btn.classList.add('active');
         } else {
@@ -827,777 +834,579 @@
       });
 
       if (sectionId === 'portada') {
-        resizeFallingHeartsCanvas();
+        positionHeartPhrases();
+        resizeHeartsCanvas();
       }
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    /* =====================================================================
-       2. SECCIÓN 1: CORAZONES CAYENDO + FRASES FORMANDO CORAZÓN ALREDEDOR
-          DE LAS LETRAS 3D "BARM & KBMS"
-       ===================================================================== */
-    const HEART_PHRASES = [
-      'Eres mi lugar favorito',
-      'BARM & KBMS por siempre',
-      'Tu sonrisa ilumina mi mundo',
-      'Desde el 18/10/2025 juntos',
-      'Nuestro amor arde como llama',
-      'Mi paz en medio de todo',
-      'Cada día te elijo de nuevo',
-      'Contigo todo tiene sentido',
-      'Eres mi sueño hecho realidad',
-      'Latidos que van al mismo ritmo',
-      'Mi persona favorita en el universo',
-      'Juntos hasta el infinito y más',
-      'Tu mirada me enamora siempre',
-      'Promesa de amor en morado neón'
-    ];
-
-    /**
-     * Calcula coordenadas porcentuales (x: 10%..90%, y: 12%..88%)
-     * siguiendo la curva paramétrica de un corazón alrededor del centro.
-     */
-    function getHeartCurveCoordinates(index, total) {
-      const t = (index / total) * Math.PI * 2;
-      // Ecuación clásica del corazón:
-      // x = 16 sin^3(t), y = 13 cos(t) - 5 cos(2t) - 2 cos(3t) - cos(4t)
-      const rawX = 16 * Math.pow(Math.sin(t), 3);
-      const rawY =
-        13 * Math.cos(t) -
-        5 * Math.cos(2 * t) -
-        2 * Math.cos(3 * t) -
-        Math.cos(4 * t);
-
-      // Normalizamos rawX de [-16, 16] a [13%, 87%]
-      const xPercent = 50 + (rawX / 16) * 37;
-      // Normalizamos rawY de [-17, 13] invertido a [13%, 88%]
-      const yPercent = 48 - (rawY / 17) * 35;
-
-      return { x: xPercent, y: yPercent };
-    }
-
-    let phraseRevealIndex = 0;
-    let phraseTimerId = null;
-    let isHeartPhrasesRunning = true;
-    let phraseNodes = [];
-
-    function initHeartPhrasesRing() {
-      const container = document.getElementById('heartPhrasesRing');
-      if (!container) return;
-
-      // Limpiar nodos previos si se reinicia
-      container.querySelectorAll('.heart-phrase-node').forEach((el) => el.remove());
-      phraseNodes = [];
-
-      const total = HEART_PHRASES.length;
-      HEART_PHRASES.forEach((phrase, idx) => {
-        const coords = getHeartCurveCoordinates(idx, total);
-        const node = document.createElement('div');
-        node.className = 'heart-phrase-node';
-        node.style.left = `${coords.x}%`;
-        node.style.top = `${coords.y}%`;
-        node.textContent = `💜 ${phrase}`;
-        node.title = phrase;
-        container.appendChild(node);
-        phraseNodes.push({ el: node, text: phrase });
-      });
-
-      phraseRevealIndex = 0;
-      startHeartPhrasesLoop();
-    }
-
-    function stepHeartPhrase() {
-      if (!phraseNodes.length) return;
-
-      // Si ya se completó el ciclo de frases formando el corazón, reiniciamos suavemente
-      if (phraseRevealIndex >= phraseNodes.length) {
-        phraseNodes.forEach((item) => {
-          item.el.classList.remove('visible', 'latest');
-        });
-        phraseRevealIndex = 0;
-      }
-
-      phraseNodes.forEach((item) => item.el.classList.remove('latest'));
-
-      const current = phraseNodes[phraseRevealIndex];
-      current.el.classList.add('visible', 'latest');
-
-      const banner = document.getElementById('activePhraseBanner');
-      if (banner) {
-        banner.textContent = `💘 Corazón de frases (${phraseRevealIndex + 1}/${phraseNodes.length}): "${current.text}"`;
-      }
-
-      phraseRevealIndex += 1;
-    }
-
-    function startHeartPhrasesLoop() {
-      stopHeartPhrasesLoop();
-      isHeartPhrasesRunning = true;
-      updatePhraseToggleButton();
-      stepHeartPhrase();
-      phraseTimerId = setInterval(stepHeartPhrase, 1250);
-    }
-
-    function stopHeartPhrasesLoop() {
-      if (phraseTimerId) {
-        clearInterval(phraseTimerId);
-        phraseTimerId = null;
-      }
-    }
-
-    function toggleHeartPhrasesLoop() {
-      if (isHeartPhrasesRunning) {
-        stopHeartPhrasesLoop();
-        isHeartPhrasesRunning = false;
-      } else {
-        isHeartPhrasesRunning = true;
-        phraseTimerId = setInterval(stepHeartPhrase, 1250);
-      }
-      updatePhraseToggleButton();
-    }
-
-    function updatePhraseToggleButton() {
-      const btn = document.getElementById('togglePhrasesBtn');
-      if (!btn) return;
-      btn.textContent = isHeartPhrasesRunning ? '⏸️ Pausar frases' : '▶️ Reanudar frases';
-    }
-
-    function replayHeartPhrases() {
-      phraseNodes.forEach((item) => {
-        item.el.classList.remove('visible', 'latest');
-      });
-      phraseRevealIndex = 0;
-      startHeartPhrasesLoop();
-    }
-
-    /* Canvas de corazones cayendo continuamente */
+    /* =========================================================
+       2. CORAZONES CAYENDO + FRASES COMPLETAS CADA 7.5s EN CORAZÓN
+       ========================================================= */
     const heartsCanvas = document.getElementById('fallingHeartsCanvas');
-    const heartsCtx = heartsCanvas ? heartsCanvas.getContext('2d') : null;
+    const heartsCtx = heartsCanvas.getContext('2d');
     let fallingHearts = [];
 
-    function resizeFallingHeartsCanvas() {
-      if (!heartsCanvas) return;
-      const parent = heartsCanvas.parentElement;
-      if (!parent) return;
-      heartsCanvas.width = parent.clientWidth || window.innerWidth;
-      heartsCanvas.height = parent.clientHeight || 540;
+    function resizeHeartsCanvas() {
+      const stage = heartsCanvas.parentElement;
+      if (!stage) return;
+      heartsCanvas.width = stage.clientWidth;
+      heartsCanvas.height = stage.clientHeight;
     }
 
-    function createFallingHeart() {
-      const w = heartsCanvas ? heartsCanvas.width : 600;
-      const palette = ['#e879f9', '#c084fc', '#f472b6', '#a855f7', '#f0abfc'];
+    function createHeartParticle(randomY = false) {
+      const colors = ['#c084fc', '#e879f9', '#f472b6', '#a855f7', '#f0abfc'];
       return {
-        x: Math.random() * w,
-        y: -20 - Math.random() * 80,
+        x: Math.random() * (heartsCanvas.width || 600),
+        y: randomY ? Math.random() * (heartsCanvas.height || 500) : -20,
         size: 8 + Math.random() * 12,
-        speedY: 1.0 + Math.random() * 1.9,
-        swayAmp: 0.6 + Math.random() * 1.4,
-        swaySpeed: 0.015 + Math.random() * 0.025,
+        speedY: 0.7 + Math.random() * 1.4,
+        driftX: (Math.random() - 0.5) * 0.8,
         phase: Math.random() * Math.PI * 2,
-        rotation: (Math.random() - 0.5) * 0.5,
-        color: palette[Math.floor(Math.random() * palette.length)],
+        color: colors[Math.floor(Math.random() * colors.length)],
         alpha: 0.35 + Math.random() * 0.55
       };
     }
 
-    function drawHeartShape(ctx, x, y, size, color, alpha, rotation) {
+    function initFallingHearts() {
+      resizeHeartsCanvas();
+      const count = window.innerWidth < 640 ? 26 : 48;
+      fallingHearts = Array.from({ length: count }, () => createHeartParticle(true));
+    }
+
+    function drawHeartShape(ctx, x, y, size, color, alpha) {
       ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(rotation);
       ctx.globalAlpha = alpha;
       ctx.fillStyle = color;
       ctx.shadowColor = color;
       ctx.shadowBlur = 10;
-
       ctx.beginPath();
-      const s = size / 16;
-      ctx.moveTo(0, 5 * s);
-      ctx.bezierCurveTo(0, 2 * s, -5 * s, -4 * s, -10 * s, -4 * s);
-      ctx.bezierCurveTo(-16 * s, -4 * s, -16 * s, 4 * s, -16 * s, 4 * s);
-      ctx.bezierCurveTo(-16 * s, 9 * s, -10 * s, 14 * s, 0, 20 * s);
-      ctx.bezierCurveTo(10 * s, 14 * s, 16 * s, 9 * s, 16 * s, 4 * s);
-      ctx.bezierCurveTo(16 * s, 4 * s, 16 * s, -4 * s, 10 * s, -4 * s);
-      ctx.bezierCurveTo(5 * s, -4 * s, 0, 2 * s, 0, 5 * s);
+      const topCurveHeight = size * 0.3;
+      ctx.moveTo(x, y + topCurveHeight);
+      ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurveHeight);
+      ctx.bezierCurveTo(x - size / 2, y + (size + topCurveHeight) / 2, x, y + (size + topCurveHeight) / 1.2, x, y + size);
+      ctx.bezierCurveTo(x, y + (size + topCurveHeight) / 1.2, x + size / 2, y + (size + topCurveHeight) / 2, x + size / 2, y + topCurveHeight);
+      ctx.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurveHeight);
       ctx.closePath();
       ctx.fill();
       ctx.restore();
     }
 
     function animateFallingHearts() {
-      if (heartsCtx && heartsCanvas) {
-        heartsCtx.clearRect(0, 0, heartsCanvas.width, heartsCanvas.height);
+      heartsCtx.clearRect(0, 0, heartsCanvas.width, heartsCanvas.height);
+      fallingHearts.forEach((h, idx) => {
+        h.y += h.speedY;
+        h.x += h.driftX + Math.sin(h.y * 0.02 + h.phase) * 0.35;
+        drawHeartShape(heartsCtx, h.x, h.y, h.size, h.color, h.alpha);
 
-        if (fallingHearts.length < 36) {
-          fallingHearts.push(createFallingHeart());
+        if (h.y > heartsCanvas.height + 30 || h.x < -40 || h.x > heartsCanvas.width + 40) {
+          fallingHearts[idx] = createHeartParticle(false);
         }
-
-        for (let i = fallingHearts.length - 1; i >= 0; i--) {
-          const h = fallingHearts[i];
-          h.y += h.speedY;
-          h.phase += h.swaySpeed;
-          const drawX = h.x + Math.sin(h.phase) * h.swayAmp * 12;
-
-          drawHeartShape(heartsCtx, drawX, h.y, h.size, h.color, h.alpha, h.rotation);
-
-          if (h.y > heartsCanvas.height + 30) {
-            fallingHearts.splice(i, 1);
-          }
-        }
-      }
+      });
       requestAnimationFrame(animateFallingHearts);
     }
 
-    /* =====================================================================
-       3. SECCIÓN 2: 10 CARTAS INTERACTIVAS Y GUARDADO EN LOCALSTORAGE
-       ===================================================================== */
-    const LETTERS_STORAGE_KEY = 'barm_kbms_letters_v1';
+    const heartPhrasesList = [
+      '💜 Eres mi lugar favorito en todo el universo',
+      '🔥 Nuestro amor arde más fuerte cada día',
+      '✨ BARM & KBMS: historia escrita con estrellas',
+      '🌙 Contigo todo tiene sentido y calma',
+      '💖 Tu sonrisa ilumina hasta mis días grises',
+      '⚡ Desde el 18/10/2025 mi vida cambió',
+      '🌸 Eres la casualidad más bonita de mi vida',
+      '💫 En cada latido late tu nombre KBMS',
+      '👑 Mi reina morada en este universo neón',
+      '🔥 Fuego que no se apaga, amor que crece',
+      '💌 Prometo cuidarte hoy, mañana y siempre',
+      '🌌 Juntos somos infinitos, BARM & KBMS'
+    ];
 
-    const DEFAULT_LETTERS = [
+    const HEART_PHRASE_INTERVAL_MS = 7500; // 7.5 segundos por frase
+    let phraseNodes = [];
+    let currentPhraseIndex = 0;
+    let phraseTimer = null;
+    let isPhrasesPlaying = true;
+
+    function getHeartCoordinate(index, total, width, height) {
+      const t = (index / total) * Math.PI * 2;
+      const hx = 16 * Math.pow(Math.sin(t), 3);
+      const hy = -(
+        13 * Math.cos(t) -
+        5 * Math.cos(2 * t) -
+        2 * Math.cos(3 * t) -
+        Math.cos(4 * t)
+      );
+
+      const scaleX = width * 0.027;
+      const scaleY = height * 0.0265;
+      const centerX = width * 0.5;
+      const centerY = height * 0.50;
+
+      return {
+        x: centerX + hx * scaleX,
+        y: centerY + hy * scaleY
+      };
+    }
+
+    function buildHeartPhrases() {
+      const ring = document.getElementById('heartPhrasesRing');
+      ring.querySelectorAll('.heart-phrase-node').forEach(el => el.remove());
+      phraseNodes = [];
+
+      heartPhrasesList.forEach((phrase) => {
+        const node = document.createElement('div');
+        node.className = 'heart-phrase-node';
+        node.textContent = phrase;
+        node.title = phrase;
+        ring.appendChild(node);
+        phraseNodes.push(node);
+      });
+
+      positionHeartPhrases();
+    }
+
+    function positionHeartPhrases() {
+      const ring = document.getElementById('heartPhrasesRing');
+      if (!ring || phraseNodes.length === 0) return;
+      const w = ring.clientWidth;
+      const h = ring.clientHeight;
+
+      phraseNodes.forEach((node, idx) => {
+        const pt = getHeartCoordinate(idx, phraseNodes.length, w, h);
+        node.style.left = `${pt.x}px`;
+        node.style.top = `${pt.y}px`;
+      });
+    }
+
+    function revealNextPhrase() {
+      if (phraseNodes.length === 0) return;
+
+      if (currentPhraseIndex === 0) {
+        phraseNodes.forEach(n => n.classList.remove('visible', 'latest'));
+      }
+
+      phraseNodes.forEach(n => n.classList.remove('latest'));
+
+      const node = phraseNodes[currentPhraseIndex];
+      node.classList.add('visible', 'latest');
+
+      const banner = document.getElementById('activePhraseBanner');
+      if (banner) {
+        banner.textContent = `💘 Frase ${currentPhraseIndex + 1} de ${phraseNodes.length} (cada 7.5s): ${heartPhrasesList[currentPhraseIndex]}`;
+      }
+
+      currentPhraseIndex = (currentPhraseIndex + 1) % phraseNodes.length;
+    }
+
+    function startHeartPhrasesLoop() {
+      stopHeartPhrasesLoop();
+      revealNextPhrase();
+      phraseTimer = setInterval(() => {
+        if (isPhrasesPlaying) {
+          revealNextPhrase();
+        }
+      }, HEART_PHRASE_INTERVAL_MS);
+    }
+
+    function stopHeartPhrasesLoop() {
+      if (phraseTimer) {
+        clearInterval(phraseTimer);
+        phraseTimer = null;
+      }
+    }
+
+    function toggleHeartPhrasesLoop() {
+      isPhrasesPlaying = !isPhrasesPlaying;
+      const btn = document.getElementById('togglePhrasesBtn');
+      if (isPhrasesPlaying) {
+        btn.textContent = '⏸️ Pausar frases';
+        revealNextPhrase();
+      } else {
+        btn.textContent = '▶️ Reanudar frases';
+      }
+    }
+
+    function replayHeartPhrases() {
+      isPhrasesPlaying = true;
+      document.getElementById('togglePhrasesBtn').textContent = '⏸️ Pausar frases';
+      currentPhraseIndex = 0;
+      startHeartPhrasesLoop();
+    }
+
+    /* =========================================================
+       3. SECCIÓN 2: 10 CARTAS CERRADAS CON ANIMACIÓN ABRIR / CERRAR (X)
+       (Edita aquí directamente el título, fecha y texto de cada carta)
+       ========================================================= */
+    const lettersData = [
       {
         id: 1,
-        title: 'Carta 1 · El Inicio de Todo',
-        tag: 'Octubre 2025',
-        body: 'Desde que llegaste a mi vida, todo cambió de color hacia un brillo que nunca antes había sentido. Empezar este camino contigo el 18 de octubre de 2025 fue el mejor regalo que el destino me pudo dar.'
+        badge: 'Carta 01 · El Comienzo',
+        title: 'Cuando Todo Empezó (18/10/2025)',
+        date: '18 de Octubre de 2025',
+        body: 'Desde el instante en que decidimos caminar juntos, el mundo se volvió más luminoso. Guardaré por siempre la emoción de nuestros primeros pasos como novios, KBMS.'
       },
       {
         id: 2,
-        title: 'Carta 2 · Tu Forma de Mirar',
-        tag: 'Ternura',
-        body: 'Hay algo en tu mirada que calma cualquier tormenta. Cuando me miras, siento que estoy en casa, sin importar el lugar ni la hora.'
+        badge: 'Carta 02 · Tu Mirada',
+        title: 'La Luz que Me Guía',
+        date: 'Siempre contigo',
+        body: 'Hay algo en tu mirada que calma cualquier tormenta. Cuando estoy contigo siento que estoy en casa, sin importar el lugar ni la hora.'
       },
       {
         id: 3,
-        title: 'Carta 3 · Nuestras Risas',
-        tag: 'Complicidad',
-        body: 'Amo cómo podemos pasar de una plática profunda a reírnos por cualquier tontería. Contigo los días ligeros son mágicos y los días difíciles se vuelven llevaderos.'
+        badge: 'Carta 03 · Risas',
+        title: 'Nuestras Risas Cómplices',
+        date: 'Nuestros momentos',
+        body: 'Me encanta cómo una broma, un detalle o una ocurrencia nuestra convierte un día común en un recuerdo inolvidable. Quiero escucharte reír toda la vida.'
       },
       {
         id: 4,
-        title: 'Carta 4 · Mi Refugio',
-        tag: 'Paz',
-        body: 'En medio del ruido del mundo, tú eres mi refugio favorito. Gracias por escucharme, por acompañarme y por hacerme sentir tan querido.'
+        badge: 'Carta 04 · Apoyo',
+        title: 'En las Buenas y en las Difíciles',
+        date: 'Promesa BARM & KBMS',
+        body: 'No solo celebro tus alegrías; también estoy aquí para sostener tu mano cuando las cosas pesen. Tu paz y tu bienestar siempre me importan.'
       },
       {
         id: 5,
-        title: 'Carta 5 · Lo Que Admiro de Ti',
-        tag: 'Admiración',
-        body: 'Admiro tu corazón, tu esencia y la manera tan bonita en que eres tú misma. Cada detalle tuyo me enamora más.'
+        badge: 'Carta 05 · Detalles',
+        title: 'Lo Que Amo de Ti',
+        date: 'Cada día más',
+        body: 'Amo tu forma de ser, tu esencia, cómo marcas la diferencia y cómo haces que amar sea algo natural, sincero y profundo.'
       },
       {
         id: 6,
-        title: 'Carta 6 · Pequeños Momentos',
-        tag: 'Detalles',
-        body: 'No necesito grandes escenarios para ser feliz; me basta un mensaje tuyo, un abrazo sincero o compartir un rato tranquilo a tu lado.'
+        badge: 'Carta 06 · Distancia y Tiempo',
+        title: 'Contando Cada Segundo a Tu Lado',
+        date: 'Tiempo real',
+        body: 'No importa cuánto avance el reloj: cada minuto sumado a tu lado vale oro. Cada día contigo es un regalo que agradezco.'
       },
       {
         id: 7,
-        title: 'Carta 7 · Fuego Que Nos Une',
-        tag: 'BARM & KBMS',
-        body: 'Nuestro cariño tiene esa chispa intensa que no se apaga. BARM & KBMS es más que iniciales: es un equipo, una historia y una promesa.'
+        badge: 'Carta 07 · Fuego Neón',
+        title: 'Un Amor que No Se Apaga',
+        date: 'BARM & KBMS',
+        body: 'Así como el neón brilla en la oscuridad, nuestro cariño tiene una fuerza propia que resiste el tiempo y sigue encendida.'
       },
       {
         id: 8,
-        title: 'Carta 8 · En los Días Grises',
-        tag: 'Apoyo',
-        body: 'Quiero que nunca olvides que aquí estoy para ti. En tus logros para celebrar contigo, y en tus días cansados para sostener tu mano.'
+        badge: 'Carta 08 · Sueños',
+        title: 'Lo Que Aún Nos Falta Vivir',
+        date: 'Nuestro futuro',
+        body: 'Tengo tantas metas, planes y aventuras que quiero cumplir a tu lado. Lo mejor de nuestra historia todavía se está escribiendo.'
       },
       {
         id: 9,
-        title: 'Carta 9 · Todo lo Que Sueño',
-        tag: 'Futuro',
-        body: 'Cuando pienso en lo que viene, siempre apareces tú. Quiero seguir sumando meses, planes, viajes y madrugadas de plática contigo.'
+        badge: 'Carta 09 · Gratitud',
+        title: 'Gracias por Existir en Mi Vida',
+        date: 'Con todo mi cariño',
+        body: 'Gracias por tu tiempo, por tu paciencia, por cada palabra bonita y por elegirme. Tenerte es una de las mayores bendiciones.'
       },
       {
         id: 10,
-        title: 'Carta 10 · Para Siempre Tú',
-        tag: 'Eternidad',
-        body: 'Si tuviera que elegir de nuevo, te elegiría mil veces sin dudarlo. Gracias por ser tú, por quedarte y por hacerme tan feliz.'
+        badge: 'Carta 10 · Eternidad',
+        title: 'Hoy, Mañana y Siempre Tú',
+        date: 'Para KBMS de BARM',
+        body: 'Si volviera a empezar mil veces, en todas te buscaría y en todas te elegiría. Te amo hoy y siempre, mi niña.'
       }
     ];
 
-    let lettersData = [];
-    let selectedLetterId = 1;
-    let isEditingLetter = false;
+    let activeLetterId = null;
+    let isClosingLetter = false;
 
-    function loadLetters() {
-      try {
-        const saved = localStorage.getItem(LETTERS_STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length === 10) {
-            lettersData = parsed;
-            return;
+    function renderLettersSelector() {
+      const grid = document.getElementById('lettersSelectorGrid');
+      grid.innerHTML = '';
+
+      lettersData.forEach((letter, idx) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.id = `envelopeCard-${letter.id}`;
+        card.className = `envelope-card text-center flex flex-col items-center justify-between min-h-[126px] ${activeLetterId === letter.id ? 'is-active' : ''}`;
+        card.onclick = () => openLetterWithAnimation(letter.id);
+
+        card.innerHTML = `
+          <div class="envelope-flap"></div>
+          <div class="w-full flex items-center justify-between text-[11px] font-semibold text-fuchsia-300/90 mb-1">
+            <span>SOBRE #${String(idx + 1).padStart(2, '0')}</span>
+            <span>🔒 Cerrada</span>
+          </div>
+          <div class="text-2xl my-1">💌</div>
+          <div class="text-xs font-bold text-white line-clamp-2 leading-snug">${escapeHtml(letter.title)}</div>
+          <div class="text-[10px] text-purple-300/80 mt-1">Tocar para abrir</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openLetterWithAnimation(id) {
+      if (isClosingLetter) return;
+      activeLetterId = id;
+      renderLettersSelector();
+
+      const envEl = document.getElementById(`envelopeCard-${id}`);
+      if (envEl) {
+        envEl.classList.add('opening');
+      }
+
+      renderLetterModalContent();
+
+      const backdrop = document.getElementById('letterModalBackdrop');
+      backdrop.classList.remove('closing');
+      requestAnimationFrame(() => {
+        backdrop.classList.add('open');
+      });
+    }
+
+    function closeLetterWithAnimation() {
+      if (isClosingLetter) return;
+      const backdrop = document.getElementById('letterModalBackdrop');
+      if (!backdrop.classList.contains('open')) return;
+
+      isClosingLetter = true;
+      backdrop.classList.add('closing');
+      backdrop.classList.remove('open');
+
+      const currentId = activeLetterId;
+      setTimeout(() => {
+        backdrop.classList.remove('closing');
+        if (currentId) {
+          const envEl = document.getElementById(`envelopeCard-${currentId}`);
+          if (envEl) {
+            envEl.classList.remove('opening');
           }
         }
-      } catch (e) {
-        // Fallback seguro
-      }
-      lettersData = JSON.parse(JSON.stringify(DEFAULT_LETTERS));
+        activeLetterId = null;
+        isClosingLetter = false;
+        renderLettersSelector();
+      }, 350);
     }
 
-    function saveLettersToStorage() {
-      try {
-        localStorage.setItem(LETTERS_STORAGE_KEY, JSON.stringify(lettersData));
-      } catch (e) {
-        // Ignorar errores de cuota
+    function handleBackdropClose(event) {
+      if (event.target.id === 'letterModalBackdrop') {
+        closeLetterWithAnimation();
       }
     }
 
-    function selectLetter(id) {
-      selectedLetterId = id;
-      isEditingLetter = false;
-      renderLettersSection();
+    function renderLetterModalContent() {
+      const letter = lettersData.find(l => l.id === activeLetterId) || lettersData[0];
+      document.getElementById('modalLetterBadge').textContent = `💌 ${letter.badge} · Carta Abierta`;
+      document.getElementById('modalLetterTitle').textContent = letter.title;
+
+      const bodyContainer = document.getElementById('letterModalBody');
+      bodyContainer.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-purple-300/80">
+          <span>📅 ${escapeHtml(letter.date)}</span>
+        </div>
+
+        <div class="rounded-2xl bg-purple-950/60 border border-purple-400/25 p-5 sm:p-6 text-purple-50 leading-relaxed text-sm sm:text-base whitespace-pre-line">
+          ${escapeHtml(letter.body)}
+        </div>
+
+        <div class="flex items-center justify-between pt-2 text-xs text-fuchsia-300/90">
+          <span>Con todo mi amor, BARM</span>
+          <button onclick="closeLetterWithAnimation()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white font-semibold transition">
+            Cerrar carta (X)
+          </button>
+        </div>
+      `;
     }
 
-    function toggleEditLetter() {
-      isEditingLetter = !isEditingLetter;
-      renderLettersSection();
-    }
-
-    function saveEditedLetter(id) {
-      const titleInput = document.getElementById('editLetterTitle');
-      const bodyInput = document.getElementById('editLetterBody');
-      if (!titleInput || !bodyInput) return;
-
-      const idx = lettersData.findIndex((item) => item.id === id);
-      if (idx !== -1) {
-        lettersData[idx].title = titleInput.value.trim() || `Carta ${id}`;
-        lettersData[idx].body = bodyInput.value.trim() || 'Sin texto.';
-        saveLettersToStorage();
-      }
-      isEditingLetter = false;
-      renderLettersSection();
-    }
-
-    function resetLettersToDefault() {
-      lettersData = JSON.parse(JSON.stringify(DEFAULT_LETTERS));
-      isEditingLetter = false;
-      saveLettersToStorage();
-      renderLettersSection();
-    }
-
-    function renderLettersSection() {
-      const grid = document.getElementById('lettersSelectorGrid');
-      const viewer = document.getElementById('letterViewerCard');
-      if (!grid || !viewer) return;
-
-      grid.innerHTML = lettersData
-        .map((letter) => {
-          const active = letter.id === selectedLetterId;
-          return `
-            <button
-              onclick="selectLetter(${letter.id})"
-              class="p-3 rounded-2xl text-left transition border ${
-                active
-                  ? 'bg-gradient-to-br from-purple-700/80 to-fuchsia-700/70 border-fuchsia-300 shadow-lg shadow-fuchsia-600/30 text-white'
-                  : 'glass-panel border-purple-400/25 text-purple-200 hover:border-fuchsia-400/50'
-              }"
-            >
-              <div class="flex items-center justify-between text-[11px] opacity-80 mb-1">
-                <span>Carta #${letter.id}</span>
-                <span>${active ? '💜' : '💌'}</span>
-              </div>
-              <div class="text-xs font-semibold truncate">${escapeHtml(letter.title)}</div>
-            </button>
-          `;
-        })
-        .join('');
-
-      const current = lettersData.find((l) => l.id === selectedLetterId) || lettersData[0];
-
-      if (isEditingLetter) {
-        viewer.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-fuchsia-950/80 border border-fuchsia-400/40 text-fuchsia-200">
-              Editando Carta #${current.id}
-            </span>
-            <button onclick="toggleEditLetter()" class="text-xs text-purple-300 hover:text-white">
-              Cancelar
-            </button>
-          </div>
-
-          <div class="space-y-3">
-            <div>
-              <label class="block text-xs text-purple-300 mb-1">Título de la carta</label>
-              <input
-                id="editLetterTitle"
-                type="text"
-                value="${escapeAttr(current.title)}"
-                class="w-full rounded-xl bg-purple-950/80 border border-purple-400/40 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-fuchsia-400"
-              />
-            </div>
-            <div>
-              <label class="block text-xs text-purple-300 mb-1">Mensaje</label>
-              <textarea
-                id="editLetterBody"
-                rows="5"
-                class="w-full rounded-xl bg-purple-950/80 border border-purple-400/40 px-4 py-3 text-sm text-white leading-relaxed focus:outline-none focus:border-fuchsia-400"
-              >${escapeHtml(current.body)}</textarea>
-            </div>
-          </div>
-
-          <div class="flex justify-end gap-2">
-            <button
-              onclick="saveEditedLetter(${current.id})"
-              class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white shadow-lg shadow-fuchsia-600/30 transition"
-            >
-              💾 Guardar carta
-            </button>
-          </div>
-        `;
-      } else {
-        viewer.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-purple-400/20 pb-4">
-            <div class="flex items-center gap-2">
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-900/70 border border-fuchsia-400/40 text-fuchsia-200">
-                ${escapeHtml(current.tag)}
-              </span>
-              <span class="text-xs text-purple-300/80">Carta ${current.id} de 10</span>
-            </div>
-            <button
-              onclick="toggleEditLetter()"
-              class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-950/80 hover:bg-purple-900 border border-purple-400/35 text-purple-100 transition"
-            >
-              ✏️ Personalizar carta
-            </button>
-          </div>
-
-          <h3 class="font-serif text-xl sm:text-2xl font-bold text-white neon-text-glow">
-            ${escapeHtml(current.title)}
-          </h3>
-
-          <p class="text-sm sm:text-base text-purple-100/95 leading-relaxed whitespace-pre-line">
-            ${escapeHtml(current.body)}
-          </p>
-
-          <div class="pt-3 flex items-center justify-between text-xs text-purple-300/80">
-            <span>Con todo mi cariño · BARM &amp; KBMS</span>
-            <div class="flex gap-2">
-              <button
-                onclick="selectLetter(${current.id > 1 ? current.id - 1 : 10})"
-                class="px-3 py-1.5 rounded-lg bg-purple-950/80 border border-purple-400/30 hover:border-fuchsia-400/50 text-white"
-              >
-                ← Anterior
-              </button>
-              <button
-                onclick="selectLetter(${current.id < 10 ? current.id + 1 : 1})"
-                class="px-3 py-1.5 rounded-lg bg-purple-950/80 border border-purple-400/30 hover:border-fuchsia-400/50 text-white"
-              >
-                Siguiente →
-              </button>
-            </div>
-          </div>
-        `;
-      }
-    }
-
-    /* =====================================================================
-       4. SECCIÓN 3: LIBRO INTERACTIVO DE PÁGINAS / CAPÍTULOS
-       ===================================================================== */
-    const BOOK_STORAGE_KEY = 'barm_kbms_book_v1';
-
-    const DEFAULT_BOOK_PAGES = [
+    /* =========================================================================
+       4. SECCIÓN 3: LIBRO INTERACTIVO CON FOTOS EN "img/fot1.jpg", "img/fot2.jpg", ETC.
+       👇 AQUÍ VAN LAS RUTAS DE TUS FOTOS POR CAPÍTULO 👇
+       ========================================================================= */
+    const bookPages = [
       {
         chapter: 'Capítulo I',
-        title: 'Cuando Todo Comenzó',
-        subtitle: '18 de octubre de 2025 — El día que marcó nuestra historia',
-        content:
-          'Hay fechas que se quedan grabadas para siempre en el calendario del alma. El 18 de octubre de 2025 comenzó una etapa llena de ilusión, mensajes largos, miradas cómplices y esa sensación de saber que contigo todo valía la pena.'
+        title: 'El Inicio de Todo',
+        subtitle: '18 de Octubre de 2025 · La chispa que encendió nuestra historia',
+        image: 'img/fot1.jpg',
+        imageCaption: 'Recuerdo del Capítulo I · 18/10/2025',
+        paragraphs: [
+          'Cada gran historia tiene un punto de partida. El nuestro comenzó el 18 de octubre de 2025, marcando un antes y un después lleno de ilusión y cariño.',
+          'Desde entonces, compartir tiempo contigo se volvió uno de los tesoros más valiosos de mis días.'
+        ],
+        quote: '“Donde comienza tu sonrisa, empieza mi tranquilidad.”'
       },
       {
         chapter: 'Capítulo II',
-        title: 'La Magia de Lo Cotidiano',
-        subtitle: 'Lo extraordinario en los momentos simples',
-        content:
-          'Nuestro libro no solo se escribe en fechas especiales; también vive en las conversaciones espontáneas, en los buenos días, en las risas inesperadas y en la confianza que hemos construido día con día.'
+        title: 'Días que Se Quedan Grabados',
+        subtitle: 'Pequeños instantes que valen más que mil palabras',
+        image: 'img/fot2.jpg',
+        imageCaption: 'Recuerdo del Capítulo II · Nuestros momentos',
+        paragraphs: [
+          'A veces no hace falta un gran escenario para ser felices; basta una charla sincera, una mirada o estar simplemente cerca el uno del otro.',
+          'Cada detalle tuyo hace que recuerde con cariño cada etapa que vamos construyendo.'
+        ],
+        quote: '“Los mejores recuerdos no se miden en lujo, sino en cuánto se sienten.”'
       },
       {
         chapter: 'Capítulo III',
-        title: 'Fuego Morado Neón',
-        subtitle: 'BARM & KBMS',
-        content:
-          'Nos gusta lo intenso, lo auténtico y lo que deja huella. Así es lo nuestro: una mezcla de calma y fuego, de cariño profundo y ganas de seguir compartiendo cada capítulo.'
+        title: 'Fuerza, Paciencia y Compañía',
+        subtitle: 'Crecemos juntos y nos respaldamos en cada paso',
+        image: 'img/fot3.jpg',
+        imageCaption: 'Recuerdo del Capítulo III · Caminando juntos',
+        paragraphs: [
+          'Estar en pareja también significa acompañarse, comprenderse y seguir avanzando con amor y respeto.',
+          'Admiro lo que eres y me alegra caminar a tu lado viendo todo lo que logras y lo que eres capaz de ser.'
+        ],
+        quote: '“Contigo aprendí que caminar acompañado hace más ligero el camino.”'
       },
       {
         chapter: 'Capítulo IV',
-        title: 'Lo Que Aún Falta por Escribir',
-        subtitle: 'Nuestras próximas páginas',
-        content:
-          'Este libro sigue abierto porque cada mes que pasa trae recuerdos nuevos. Prometo seguir cuidando lo que tenemos, escuchándote siempre y escribiendo contigo muchas páginas más.'
+        title: 'Nuestro Universo Neón',
+        subtitle: 'BARM & KBMS · Un espacio hecho solo para nosotros',
+        image: 'img/fot4.jpg',
+        imageCaption: 'Recuerdo del Capítulo IV · BARM & KBMS',
+        paragraphs: [
+          'Esta página es un reflejo digital de lo que siento por ti: un rincón oscuro iluminado por el brillo morado y rosa de nuestro cariño.',
+          'Aquí viven nuestras cartas, nuestro tiempo contado segundo a segundo y el corazón que formamos juntos.'
+        ],
+        quote: '“BARM & KBMS: dos nombres, un mismo latido.”'
+      },
+      {
+        chapter: 'Capítulo V',
+        title: 'Las Páginas que Vienen',
+        subtitle: 'El futuro que seguimos escribiendo juntos',
+        image: 'img/fot5.jpg',
+        imageCaption: 'Recuerdo del Capítulo V · Lo que viene',
+        paragraphs: [
+          'Este libro sigue abierto porque nos quedan muchísimos capítulos por vivir, celebrar y recordar.',
+          'Gracias por ser parte de mi historia, KBMS. Te amo hoy y en cada capítulo que esté por venir.'
+        ],
+        quote: '“Nuestro para siempre se escribe día tras día.”'
       }
     ];
 
-    let bookPages = [];
-    let currentBookPageIndex = 0;
-    let isEditingBookPage = false;
+    let currentBookPage = 0;
 
-    function loadBook() {
-      try {
-        const saved = localStorage.getItem(BOOK_STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            bookPages = parsed;
-            return;
-          }
-        }
-      } catch (e) {
-        // Fallback seguro
-      }
-      bookPages = JSON.parse(JSON.stringify(DEFAULT_BOOK_PAGES));
-    }
+    function renderBookPage() {
+      const page = bookPages[currentBookPage];
+      const container = document.getElementById('bookPageContainer');
+      container.classList.remove('book-page-enter');
+      void container.offsetWidth;
+      container.classList.add('book-page-enter');
 
-    function saveBookToStorage() {
-      try {
-        localStorage.setItem(BOOK_STORAGE_KEY, JSON.stringify(bookPages));
-      } catch (e) {
-        // Ignorar
-      }
+      const paragraphsHtml = page.paragraphs
+        .map(p => `<p class="text-purple-50/95 text-sm sm:text-base leading-relaxed">${escapeHtml(p)}</p>`)
+        .join('');
+
+      const hasImage = Boolean(page.image && page.image.trim().length > 0);
+
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="px-3 py-1 rounded-full bg-purple-900/75 border border-fuchsia-400/35 text-fuchsia-200 font-semibold">
+            ${escapeHtml(page.chapter)}
+          </span>
+          <span class="text-purple-300/80 font-medium">
+            Página ${currentBookPage + 1} de ${bookPages.length}
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Espacio donde se renderiza la foto del capítulo -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl overflow-hidden bg-purple-950/75 border border-fuchsia-400/35 shadow-lg">
+              ${
+                hasImage
+                  ? `<img src="${escapeAttr(page.image)}" alt="${escapeAttr(page.title)}" class="w-full h-56 sm:h-64 object-cover bg-black/60" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                     <div style="display:none;" class="w-full h-56 sm:h-64 flex-col items-center justify-center p-4 text-center text-xs text-purple-200/85 bg-gradient-to-br from-purple-950 via-abyss to-purple-900/60">
+                       <span class="text-2xl mb-2">🖼️</span>
+                       <p class="font-semibold text-fuchsia-200">Espacio para imagen del capítulo</p>
+                       <p class="text-[11px] text-purple-300/75 mt-1">Archivo: <code class="text-fuchsia-300">${escapeHtml(page.image)}</code></p>
+                     </div>`
+                  : `<div class="w-full h-56 sm:h-64 flex flex-col items-center justify-center p-4 text-center text-xs text-purple-200/85 bg-gradient-to-br from-purple-950 via-abyss to-purple-900/60">
+                       <span class="text-2xl mb-2">🖼️</span>
+                       <p class="font-semibold text-fuchsia-200">Espacio para imagen del capítulo</p>
+                     </div>`
+              }
+              <div class="px-3.5 py-2.5 bg-purple-950/90 border-t border-purple-400/20 text-[11px] text-purple-200/90">
+                <span>${escapeHtml(page.imageCaption || 'Imagen del capítulo')}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-4">
+            <div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white neon-text-glow">
+                ${escapeHtml(page.title)}
+              </h3>
+              <p class="text-xs sm:text-sm italic text-fuchsia-200/90 mt-1">
+                ${escapeHtml(page.subtitle)}
+              </p>
+            </div>
+
+            <div class="space-y-4 pt-1">
+              ${paragraphsHtml}
+            </div>
+
+            <blockquote class="rounded-2xl bg-purple-950/65 border-l-4 border-fuchsia-400 px-4 py-3 text-sm italic text-fuchsia-100">
+              ${escapeHtml(page.quote)}
+            </blockquote>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('prevPageBtn').disabled = currentBookPage === 0;
+      document.getElementById('nextPageBtn').disabled = currentBookPage === bookPages.length - 1;
+
+      const dotsContainer = document.getElementById('bookPageDots');
+      dotsContainer.innerHTML = '';
+      bookPages.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.ariaLabel = `Ir al capítulo ${idx + 1}`;
+        dot.className = `h-2.5 rounded-full transition-all ${
+          idx === currentBookPage
+            ? 'w-7 bg-gradient-to-r from-purple-400 to-pink-400 shadow-sm shadow-fuchsia-400'
+            : 'w-2.5 bg-purple-700/60 hover:bg-purple-500/80'
+        }`;
+        dot.onclick = () => {
+          currentBookPage = idx;
+          renderBookPage();
+        };
+        dotsContainer.appendChild(dot);
+      });
     }
 
     function changeBookPage(delta) {
-      const next = currentBookPageIndex + delta;
+      const next = currentBookPage + delta;
       if (next >= 0 && next < bookPages.length) {
-        currentBookPageIndex = next;
-        isEditingBookPage = false;
-        renderBookSection(true);
+        currentBookPage = next;
+        renderBookPage();
       }
     }
 
-    function goToBookPage(idx) {
-      if (idx >= 0 && idx < bookPages.length) {
-        currentBookPageIndex = idx;
-        isEditingBookPage = false;
-        renderBookSection(true);
-      }
-    }
+    /* =========================================================
+       5. SECCIÓN 4: CONTEO DESDE 18/10/2025 + CALENDARIO DE MESES
+       ========================================================= */
+    const RELATIONSHIP_START = new Date(2025, 9, 18, 0, 0, 0);
 
-    function toggleEditBookPage() {
-      isEditingBookPage = !isEditingBookPage;
-      renderBookSection(false);
-    }
-
-    function saveBookPageEdit() {
-      const titleEl = document.getElementById('bookEditTitle');
-      const subEl = document.getElementById('bookEditSubtitle');
-      const bodyEl = document.getElementById('bookEditContent');
-      if (!titleEl || !subEl || !bodyEl) return;
-
-      const page = bookPages[currentBookPageIndex];
-      if (page) {
-        page.title = titleEl.value.trim() || 'Página sin título';
-        page.subtitle = subEl.value.trim() || '';
-        page.content = bodyEl.value.trim() || '';
-        saveBookToStorage();
-      }
-      isEditingBookPage = false;
-      renderBookSection(false);
-    }
-
-    function resetBookToDefault() {
-      bookPages = JSON.parse(JSON.stringify(DEFAULT_BOOK_PAGES));
-      currentBookPageIndex = 0;
-      isEditingBookPage = false;
-      saveBookToStorage();
-      renderBookSection(true);
-    }
-
-    function renderBookSection(animateTurn = false) {
-      const container = document.getElementById('bookPageContainer');
-      const dots = document.getElementById('bookPageDots');
-      const prevBtn = document.getElementById('prevPageBtn');
-      const nextBtn = document.getElementById('nextPageBtn');
-      const editBtn = document.getElementById('editBookBtn');
-      if (!container || !dots) return;
-
-      const page = bookPages[currentBookPageIndex];
-
-      container.classList.remove('book-page-enter');
-      if (animateTurn) {
-        void container.offsetWidth;
-        container.classList.add('book-page-enter');
-      }
-
-      if (editBtn) {
-        editBtn.textContent = isEditingBookPage ? '✖ Cancelar edición' : '✏️ Editar página';
-      }
-
-      if (isEditingBookPage) {
-        container.innerHTML = `
-          <div class="space-y-3">
-            <span class="text-xs font-semibold uppercase tracking-wider text-fuchsia-300">
-              ${escapeHtml(page.chapter)} · Editando
-            </span>
-            <div>
-              <label class="block text-xs text-purple-300 mb-1">Título del capítulo</label>
-              <input id="bookEditTitle" type="text" value="${escapeAttr(page.title)}" class="w-full rounded-xl bg-purple-950/80 border border-purple-400/40 px-4 py-2 text-sm text-white focus:outline-none focus:border-fuchsia-400" />
-            </div>
-            <div>
-              <label class="block text-xs text-purple-300 mb-1">Subtítulo</label>
-              <input id="bookEditSubtitle" type="text" value="${escapeAttr(page.subtitle)}" class="w-full rounded-xl bg-purple-950/80 border border-purple-400/40 px-4 py-2 text-sm text-white focus:outline-none focus:border-fuchsia-400" />
-            </div>
-            <div>
-              <label class="block text-xs text-purple-300 mb-1">Historia de la página</label>
-              <textarea id="bookEditContent" rows="6" class="w-full rounded-xl bg-purple-950/80 border border-purple-400/40 px-4 py-3 text-sm text-white leading-relaxed focus:outline-none focus:border-fuchsia-400">${escapeHtml(page.content)}</textarea>
-            </div>
-            <div class="flex justify-end">
-              <button onclick="saveBookPageEdit()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white">
-                💾 Guardar página
-              </button>
-            </div>
-          </div>
-        `;
-      } else {
-        container.innerHTML = `
-          <div class="flex items-center justify-between gap-2 text-xs text-fuchsia-300 font-semibold uppercase tracking-widest">
-            <span>${escapeHtml(page.chapter)}</span>
-            <span>Página ${currentBookPageIndex + 1} de ${bookPages.length}</span>
-          </div>
-          <div>
-            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white neon-text-glow">
-              ${escapeHtml(page.title)}
-            </h3>
-            <p class="text-xs sm:text-sm italic text-purple-300 mt-1">
-              ${escapeHtml(page.subtitle)}
-            </p>
-          </div>
-          <p class="text-sm sm:text-base text-purple-100/95 leading-loose whitespace-pre-line">
-            ${escapeHtml(page.content)}
-          </p>
-        `;
-      }
-
-      dots.innerHTML = bookPages
-        .map((_, idx) => {
-          const isCur = idx === currentBookPageIndex;
-          return `
-            <button
-              onclick="goToBookPage(${idx})"
-              aria-label="Ir a página ${idx + 1}"
-              class="h-2.5 rounded-full transition-all ${
-                isCur ? 'w-7 bg-gradient-to-r from-purple-400 to-pink-400' : 'w-2.5 bg-purple-700/70 hover:bg-purple-500'
-              }"
-            ></button>
-          `;
-        })
-        .join('');
-
-      if (prevBtn) prevBtn.disabled = currentBookPageIndex === 0;
-      if (nextBtn) nextBtn.disabled = currentBookPageIndex === bookPages.length - 1;
-    }
-
-    /* =====================================================================
-       5. SECCIÓN 4: CONTEO DESDE EL 18/10/2025 + CALENDARIO DE MESES
-       ===================================================================== */
-    const START_DATE = new Date(2025, 9, 18, 0, 0, 0); // 18 de octubre de 2025
-
-    const MONTHS_TIMELINE = [
-      {
-        key: '2025-11',
-        monthLabel: 'Noviembre 2025',
-        milestone: 'Primer mes / Primer mesecito en camino',
-        summary: 'Mes de noviembre: celebramos nuestros primeros pasos juntos, conociendo cada detalle y sumando los primeros días de noviazgo tras el 18 de octubre.',
-        note: '✨ Cada inicio guarda una magia irrepetible.'
-      },
-      {
-        key: '2025-12',
-        monthLabel: 'Diciembre 2025',
-        milestone: '2 meses juntos · Cierre de año contigo',
-        summary: 'Mes de diciembre: cumplimos 2 meses de noviazgo y cerramos el año acompañándonos, compartiendo luces, deseos y el cariño de estar juntos.',
-        note: '🎄 Terminar el año a tu lado fue un regalo.'
-      },
-      {
-        key: '2026-01',
-        monthLabel: 'Enero 2026',
-        milestone: '3 meses juntos · Mes de enero',
-        summary: 'Mes de enero: cumplimos 3 meses de historia compartida, arrancando el año con nuevos planes, risas y el mismo cariño de siempre.',
-        note: '💜 Empezar el año contigo hizo todo más brillante.'
-      },
-      {
-        key: '2026-02',
-        monthLabel: 'Febrero 2026',
-        milestone: '4 meses juntos · Mes del amor',
-        summary: 'Mes de febrero: cumplimos 4 meses juntos en el mes más romántico del año, celebrando lo bonito de encontrarnos y elegimos cada día.',
-        note: '💘 Cuatro meses de abrazos y complicidad.'
-      },
-      {
-        key: '2026-03',
-        monthLabel: 'Marzo 2026',
-        milestone: '5 meses juntos',
-        summary: 'Mes de marzo: cumplimos 5 meses de noviazgo, consolidando nuestra confianza y disfrutando cada momento compartido.',
-        note: '🌸 Cinco meses floreciendo juntos.'
-      },
-      {
-        key: '2026-04',
-        monthLabel: 'Abril 2026',
-        milestone: '6 meses juntos · Medio año',
-        summary: 'Mes de abril: cumplimos 6 meses juntos (¡medio año!), un hito especial que refleja todo lo que hemos construido.',
-        note: '🎉 ¡Medio año de BARM & KBMS!'
-      },
-      {
-        key: '2026-05',
-        monthLabel: 'Mayo 2026',
-        milestone: '7 meses juntos',
-        summary: 'Mes de mayo: cumplimos 7 meses de relación, llenos de detalles, mensajes que alegran el día y mucho amor.',
-        note: '✨ Siete meses sumando recuerdos.'
-      },
-      {
-        key: '2026-06',
-        monthLabel: 'Junio 2026',
-        milestone: '8 meses juntos',
-        summary: 'Mes de junio: cumplimos 8 meses juntos, caminando con paso firme y disfrutando de nuestra propia historia.',
-        note: '💜 Ocho meses de ternura y risas.'
-      },
-      {
-        key: '2026-07',
-        monthLabel: 'Julio 2026',
-        milestone: '9 meses juntos',
-        summary: 'Mes de julio: cumplimos 9 meses juntos, acercándonos a nuestro primer año con el corazón lleno de gratitud.',
-        note: '🔥 Nueve meses de fuego y cariño.'
-      },
-      {
-        key: '2026-08',
-        monthLabel: 'Agosto 2026',
-        milestone: '10 meses juntos',
-        summary: 'Mes de agosto: cumplimos 10 meses de noviazgo, celebrando una década de meses compartidos a tu lado.',
-        note: '💫 Diez meses que se sienten especiales.'
-      },
-      {
-        key: '2026-09',
-        monthLabel: 'Septiembre 2026',
-        milestone: '11 meses juntos',
-        summary: 'Mes de septiembre: cumplimos 11 meses juntos, a un paso de cumplir nuestro primer año desde aquel 18 de octubre.',
-        note: '🌙 Once meses construyendo nuestro mundo.'
-      },
-      {
-        key: '2026-10',
-        monthLabel: 'Octubre 2026',
-        milestone: '1 año juntos (18/10/2026)',
-        summary: 'Mes de octubre: cumplimos 1 año completo de noviazgo desde el 18 de octubre de 2025. ¡Un año entero de historias y amor!',
-        note: '👑 ¡Feliz 1er Año, BARM & KBMS!'
-      },
-      {
-        key: '2026-11',
-        monthLabel: 'Noviembre 2026',
-        milestone: '1 año y 1 mes juntos',
-        summary: 'Mes de noviembre: cumplimos 1 año y 1 mes juntos, abriendo nuestro segundo año con más ilusión que nunca.',
-        note: '💜 Un mes más sumando alegría.'
-      },
-      {
-        key: '2026-12',
-        monthLabel: 'Diciembre 2026',
-        milestone: '1 año y 2 meses juntos',
-        summary: 'Mes de diciembre: cumplimos 1 año y 2 meses juntos, cerrando otro año con tu mano tomada y el corazón contento.',
-        note: '✨ Contigo cada diciembre es especial.'
-      }
+    const monthMilestones = [
+      { monthNum: 0, label: '18 Oct 2025', elapsedText: 'Día 0 · El inicio', note: 'El día en que comenzó nuestra historia oficial como novios.' },
+      { monthNum: 1, label: '18 Nov 2025', elapsedText: '1 mes juntos', note: 'Primer mes celebrando cada detalle y conociendo más de nosotros.' },
+      { monthNum: 2, label: '18 Dic 2025', elapsedText: '2 meses juntos', note: 'Dos meses cerrando el año con cariño, risas y compañía.' },
+      { monthNum: 3, label: '18 Ene 2026', elapsedText: '3 meses juntos', note: 'En el mes de enero cumplimos 3 meses construyendo recuerdos juntos.' },
+      { monthNum: 4, label: '18 Feb 2026', elapsedText: '4 meses juntos', note: 'Cuatro meses compartiendo momentos especiales y afecto sincero.' },
+      { monthNum: 5, label: '18 Mar 2026', elapsedText: '5 meses juntos', note: 'Cinco meses reafirmando lo bonito que es caminar de tu mano.' },
+      { monthNum: 6, label: '18 Abr 2026', elapsedText: '6 meses juntos', note: '¡Medio año juntos! Seis meses llenos de aprendizajes y cariño.' },
+      { monthNum: 7, label: '18 May 2026', elapsedText: '7 meses juntos', note: 'Siete meses sumando instantes que se quedan en la memoria.' },
+      { monthNum: 8, label: '18 Jun 2026', elapsedText: '8 meses juntos', note: 'Ocho meses fortaleciendo nuestra complicidad día tras día.' },
+      { monthNum: 9, label: '18 Jul 2026', elapsedText: '9 meses juntos', note: 'Nueve meses celebrando la vida y lo que significas para mí.' },
+      { monthNum: 10, label: '18 Ago 2026', elapsedText: '10 meses juntos', note: 'Diez meses acercándonos a nuestro primer gran aniversario.' },
+      { monthNum: 11, label: '18 Sep 2026', elapsedText: '11 meses juntos', note: 'Once meses de historia compartida y amor constante.' },
+      { monthNum: 12, label: '18 Oct 2026', elapsedText: '1 año juntos (12 meses)', note: '¡Primer aniversario! Un año completo desde aquel 18 de octubre de 2025.' },
+      { monthNum: 13, label: '18 Nov 2026', elapsedText: '1 año y 1 mes (13 meses)', note: 'Iniciando nuestro segundo año con la misma ilusión.' },
+      { monthNum: 14, label: '18 Dic 2026', elapsedText: '1 año y 2 meses (14 meses)', note: 'Más de un año juntos, y lo que falta por vivir.' }
     ];
 
-    let selectedMonthKey = '2026-01';
+    let selectedMonthIndex = null;
 
     function updateRelationshipCounter() {
       const now = new Date();
-      const diffMs = Math.max(0, now.getTime() - START_DATE.getTime());
+      let diffMs = now.getTime() - RELATIONSHIP_START.getTime();
+      if (diffMs < 0) diffMs = 0;
 
       const totalSeconds = Math.floor(diffMs / 1000);
       const days = Math.floor(totalSeconds / 86400);
@@ -1605,89 +1414,101 @@
       const minutes = Math.floor((totalSeconds % 3600) / 60);
       const seconds = totalSeconds % 60;
 
-      const elDays = document.getElementById('cntDays');
-      const elHours = document.getElementById('cntHours');
-      const elMinutes = document.getElementById('cntMinutes');
-      const elSeconds = document.getElementById('cntSeconds');
-      const badge = document.getElementById('headerDaysBadge');
+      document.getElementById('cntDays').textContent = days.toLocaleString('es-MX');
+      document.getElementById('cntHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cntMinutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('cntSeconds').textContent = String(seconds).padStart(2, '0');
+
+      const approxMonths = Math.floor(days / 30.4375);
       const milestoneEl = document.getElementById('anniversaryMilestoneText');
-
-      if (elDays) elDays.textContent = days.toLocaleString('es-MX');
-      if (elHours) elHours.textContent = String(hours).padStart(2, '0');
-      if (elMinutes) elMinutes.textContent = String(minutes).padStart(2, '0');
-      if (elSeconds) elSeconds.textContent = String(seconds).padStart(2, '0');
-      if (badge) badge.textContent = `${days} días juntos`;
-
-      // Calcular meses completos aproximados desde el 18 de octubre de 2025
-      let fullMonths =
-        (now.getFullYear() - START_DATE.getFullYear()) * 12 +
-        (now.getMonth() - START_DATE.getMonth());
-      if (now.getDate() < START_DATE.getDate()) {
-        fullMonths -= 1;
-      }
-      fullMonths = Math.max(0, fullMonths);
-
       if (milestoneEl) {
-        if (fullMonths === 0) {
-          milestoneEl.textContent = `Llevamos ${days} días de noviazgo (rumbo a nuestro primer mes).`;
-        } else if (fullMonths === 12) {
-          milestoneEl.textContent = `¡Ya cumplimos 1 año (${fullMonths} meses) y ${days.toLocaleString('es-MX')} días juntos!`;
-        } else {
-          milestoneEl.textContent = `Llevamos ${fullMonths} ${fullMonths === 1 ? 'mes' : 'meses'} y ${days.toLocaleString('es-MX')} días de noviazgo.`;
-        }
+        milestoneEl.textContent = `Llevamos ${days.toLocaleString('es-MX')} días juntos (≈ ${approxMonths} ${approxMonths === 1 ? 'mes' : 'meses'}) desde el 18/10/2025`;
       }
-    }
 
-    function selectMonthCard(key) {
-      selectedMonthKey = key;
-      renderMonthsCalendar();
+      const badgeEl = document.getElementById('headerDaysBadge');
+      if (badgeEl) {
+        badgeEl.textContent = `${days} días juntos`;
+      }
     }
 
     function renderMonthsCalendar() {
       const grid = document.getElementById('monthsCalendarGrid');
-      const detail = document.getElementById('selectedMonthDetail');
-      if (!grid || !detail) return;
+      const now = new Date();
+      grid.innerHTML = '';
 
-      grid.innerHTML = MONTHS_TIMELINE.map((m) => {
-        const isSelected = m.key === selectedMonthKey;
-        return `
-          <button
-            onclick="selectMonthCard('${m.key}')"
-            class="p-4 rounded-2xl text-left transition border ${
-              isSelected
-                ? 'bg-gradient-to-br from-purple-800/80 to-fuchsia-800/70 border-fuchsia-300 shadow-lg shadow-fuchsia-600/30 text-white'
-                : 'glass-panel border-purple-400/25 text-purple-100 hover:border-fuchsia-400/50'
-            }"
-          >
-            <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="text-xs font-bold uppercase tracking-wider text-fuchsia-300">${escapeHtml(m.monthLabel)}</span>
-              <span>${isSelected ? '💜' : '📅'}</span>
-            </div>
-            <p class="text-sm font-semibold text-white">${escapeHtml(m.milestone)}</p>
-            <p class="text-xs text-purple-200/80 mt-1 line-clamp-2">${escapeHtml(m.summary)}</p>
-          </button>
+      let defaultActiveIdx = 0;
+      monthMilestones.forEach((m, idx) => {
+        const mDate = new Date(2025, 9 + m.monthNum, 18);
+        if (mDate <= now) {
+          defaultActiveIdx = idx;
+        }
+      });
+
+      if (selectedMonthIndex === null) {
+        selectedMonthIndex = defaultActiveIdx;
+      }
+
+      monthMilestones.forEach((m, idx) => {
+        const mDate = new Date(2025, 9 + m.monthNum, 18);
+        const isReached = now >= mDate;
+        const isSelected = idx === selectedMonthIndex;
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `text-left rounded-2xl p-4 border transition-all flex flex-col justify-between gap-2 ${
+          isSelected
+            ? 'bg-gradient-to-br from-purple-900/90 to-fuchsia-950/90 border-pink-400 shadow-lg shadow-fuchsia-600/30 scale-[1.01]'
+            : isReached
+              ? 'glass-panel border-purple-400/35 hover:border-fuchsia-400/60'
+              : 'bg-purple-950/35 border-purple-500/15 opacity-75 hover:opacity-100'
+        }`;
+
+        card.onclick = () => {
+          selectedMonthIndex = idx;
+          renderMonthsCalendar();
+        };
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider ${isReached ? 'text-fuchsia-300' : 'text-purple-400'}">
+              ${escapeHtml(m.label)}
+            </span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full ${
+              isReached
+                ? 'bg-fuchsia-500/20 text-fuchsia-200 border border-fuchsia-400/30'
+                : 'bg-purple-900/40 text-purple-300 border border-purple-500/20'
+            }">
+              ${isReached ? '💜 Cumplido' : '✨ Próximo'}
+            </span>
+          </div>
+          <div class="text-base sm:text-lg font-bold text-white">
+            ${escapeHtml(m.elapsedText)}
+          </div>
+          <p class="text-xs text-purple-200/80 line-clamp-2">
+            ${escapeHtml(m.note)}
+          </p>
         `;
-      }).join('');
 
-      const activeMonth = MONTHS_TIMELINE.find((m) => m.key === selectedMonthKey) || MONTHS_TIMELINE[0];
-      detail.innerHTML = `
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
-          <h4 class="font-serif text-lg font-bold text-white neon-text-glow">
-            ${escapeHtml(activeMonth.monthLabel)} — ${escapeHtml(activeMonth.milestone)}
-          </h4>
-          <span class="text-xs font-semibold text-fuchsia-300">${escapeHtml(activeMonth.note)}</span>
+        grid.appendChild(card);
+      });
+
+      const activeM = monthMilestones[selectedMonthIndex];
+      const detailBox = document.getElementById('selectedMonthDetail');
+      detailBox.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-1">
+          <span class="font-bold text-fuchsia-200 text-base">
+            📅 ${escapeHtml(activeM.label)} — ${escapeHtml(activeM.elapsedText)}
+          </span>
+          <span class="text-xs text-purple-300">Calendario desde 18/10/2025</span>
         </div>
-        <p class="text-sm text-purple-100/95 leading-relaxed">
-          ${escapeHtml(activeMonth.summary)}
-        </p>
+        <p class="text-purple-100/95 leading-relaxed">${escapeHtml(activeM.note)}</p>
       `;
     }
 
-    /* =====================================================================
-       6. SECCIÓN 5: MOSAICO CORAZÓN DE CUADROS GRANDES (7x7)
-       ===================================================================== */
-    // Matriz 7x7 donde 1 forma la silueta clara de un corazón grande y 0 completa la cuadrícula
-    const HEART_MOSAIC_PATTERN = [
+    /* =========================================================
+       6. SECCIÓN 5: MOSAICO CORAZÓN DE CUADROS GRANDES
+       ========================================================= */
+    const heartPattern7x7 = [
       [0, 1, 1, 0, 1, 1, 0],
       [1, 1, 1, 1, 1, 1, 1],
       [1, 1, 1, 1, 1, 1, 1],
@@ -1697,153 +1518,81 @@
       [0, 0, 0, 1, 0, 0, 0]
     ];
 
-    const HEART_TILE_MESSAGES = [
-      { emoji: '💜', label: 'Amor', msg: 'Tu cariño ilumina cada rincón de mis días.' },
-      { emoji: '🔥', label: 'Fuego', msg: 'Nuestra química sigue encendida como el primer día.' },
-      { emoji: '✨', label: 'Magia', msg: 'Haces que lo ordinario se sienta mágico.' },
-      { emoji: '💌', label: 'Cartas', msg: 'Cada palabra dedicada a ti nace desde el alma.' },
-      { emoji: '🌙', label: 'Noches', msg: 'Pensar en ti antes de dormir es mi costumbre favorita.' },
-      { emoji: '☀️', label: 'Días', msg: 'Contigo cada mañana tiene un motivo para sonreír.' },
-      { emoji: '🕊️', label: 'Paz', msg: 'A tu lado encuentro calma y tranquilidad.' },
-      { emoji: '💫', label: 'Sueños', msg: 'Quiero cumplir muchos sueños tomados de la mano.' },
-      { emoji: '🌹', label: 'Detalle', msg: 'Eres ese detalle bonito que nunca pasa desapercibido.' },
-      { emoji: '♾️', label: 'Siempre', msg: 'BARM & KBMS: una historia que quiero seguir viviendo.' },
-      { emoji: '🫂', label: 'Abrazo', msg: 'Un abrazo tuyo reinicia cualquier mal momento.' },
-      { emoji: '🎶', label: 'Risas', msg: 'Tu risa es de los sonidos más bonitos que conozco.' },
-      { emoji: '💎', label: 'Tesoro', msg: 'Cuidarte y valorarte es prioridad en mi corazón.' },
-      { emoji: '👑', label: 'Mi Reina', msg: 'Eres especial en todo lo que haces y dices.' },
-      { emoji: '🦋', label: 'Emoción', msg: 'Aún me haces sentir mariposas cuando te veo.' },
-      { emoji: '🌸', label: 'Ternura', msg: 'Tu dulzura hace que todo sea más bonito.' },
-      { emoji: '🔥', label: 'Pasión', msg: 'Este amor arde con fuerza y sinceridad.' },
-      { emoji: '💜', label: '18/10', msg: 'Desde el 18 de octubre de 2025 escribiendo juntos.' },
-      { emoji: '🌟', label: 'Luz', msg: 'Eres luz incluso en las tardes más nubladas.' },
-      { emoji: '🫶', label: 'Cariño', msg: 'Todo lo que siento por ti es real y profundo.' },
-      { emoji: '📖', label: 'Historia', msg: 'Nuestro libro tiene los mejores capítulos contigo.' },
-      { emoji: '💘', label: 'Latido', msg: 'Mi corazón siempre te reconoce primero.' },
-      { emoji: '🌈', label: 'Colores', msg: 'Trajiste colores nuevos a mi universo.' },
-      { emoji: '🔮', label: 'Destino', msg: 'Me encanta pensar que nuestros caminos se cruzaron.' },
-      { emoji: '🥂', label: 'Meses', msg: 'Cada mes cumplido contigo merece celebrarse.' },
-      { emoji: '🤍', label: 'Lealtad', msg: 'Puedes contar conmigo hoy, mañana y siempre.' },
-      { emoji: '🎆', label: 'Chispa', msg: 'Juntos hacemos que cada instante brille.' },
-      { emoji: '💞', label: 'Unidos', msg: 'Dos nombres, un mismo sentir: BARM & KBMS.' },
-      { emoji: '💖', label: 'Corazón', msg: 'Este mosaico forma un corazón por todo lo que me das.' }
-    ];
-
-    const SPACER_TILE_MESSAGES = [
-      { emoji: '🌌', label: 'Universo', msg: 'Nuestro espacio oscuro y neón donde brilla nuestro amor.' },
-      { emoji: '⭐', label: 'Estrella', msg: 'Un destello morado acompañando el corazón.' },
-      { emoji: '🔮', label: 'Neón', msg: 'Brillo violeta y magenta para un sentimiento único.' }
+    const mosaicLoveNotes = [
+      '💜 Tu sonrisa es mi paz en cualquier día.',
+      '🔥 Nuestro amor tiene un brillo que nadie apaga.',
+      '✨ Gracias por cada momento compartido, KBMS.',
+      '🌙 Pensar en ti siempre me saca una sonrisa.',
+      '💖 Eres una parte esencial de mi historia.',
+      '⚡ Contigo cada instante se siente especial.',
+      '🌸 Me encanta la forma en que iluminas todo.',
+      '💫 BARM & KBMS: un lazo que crece cada día.',
+      '👑 Tu cariño vale más que cualquier tesoro.',
+      '🔥 Juntos formamos un equipo invencible.',
+      '💌 Cada día a tu lado es un recuerdo favorito.',
+      '🌌 Nuestro corazón late al mismo ritmo.',
+      '💜 Eres mi persona favorita en este mundo.',
+      '✨ Prometo seguir cuidando lo que tenemos.',
+      '🌙 Gracias por ser tú, tal como eres.',
+      '💖 En cada cuadro va un pedacito de mi afecto.',
+      '⚡ Un amor sincero que deja huella.',
+      '🌸 Siempre tendrás un lugar enorme en mí.',
+      '💫 Hoy, mañana y siempre, tú y yo.',
+      '👑 Cerramos este corazón con todo mi amor.'
     ];
 
     function renderMosaicHeart() {
       const grid = document.getElementById('mosaicHeartGrid');
-      if (!grid) return;
+      const msgText = document.getElementById('mosaicMessageText');
+      grid.innerHTML = '';
 
       let heartCounter = 0;
-      let spacerCounter = 0;
-      let html = '';
 
-      for (let r = 0; r < HEART_MOSAIC_PATTERN.length; r++) {
-        for (let c = 0; c < HEART_MOSAIC_PATTERN[r].length; c++) {
-          const isHeart = HEART_MOSAIC_PATTERN[r][c] === 1;
-          const tileId = `tile-${r}-${c}`;
+      for (let r = 0; r < 7; r++) {
+        for (let c = 0; c < 7; c++) {
+          const isHeart = heartPattern7x7[r][c] === 1;
+          const tile = document.createElement('button');
+          tile.type = 'button';
 
           if (isHeart) {
-            const info = HEART_TILE_MESSAGES[heartCounter % HEART_TILE_MESSAGES.length];
-            heartCounter++;
-            html += `
-              <div
-                id="${tileId}"
-                tabindex="0"
-                role="button"
-                aria-label="${escapeAttr(info.label)}: ${escapeAttr(info.msg)}"
-                onmouseenter="revealMosaicTile('${tileId}', '${escapeJs(info.emoji)}', '${escapeJs(info.label)}', '${escapeJs(info.msg)}')"
-                onclick="revealMosaicTile('${tileId}', '${escapeJs(info.emoji)}', '${escapeJs(info.label)}', '${escapeJs(info.msg)}')"
-                class="mosaic-tile is-heart"
-              >
-                <span class="text-base sm:text-xl leading-none">${info.emoji}</span>
-                <span class="text-[9px] sm:text-[11px] font-semibold text-white mt-1 leading-tight">${escapeHtml(info.label)}</span>
-              </div>
+            const note = mosaicLoveNotes[heartCounter % mosaicLoveNotes.length];
+            const num = ++heartCounter;
+            tile.className = 'mosaic-tile is-heart';
+            tile.setAttribute('aria-label', `Cuadro corazón ${num}`);
+            tile.innerHTML = `
+              <span class="text-base sm:text-xl leading-none">💜</span>
+              <span class="text-[9px] sm:text-[11px] font-bold text-fuchsia-100 mt-1">#${num}</span>
             `;
+
+            const activateTile = () => {
+              grid.querySelectorAll('.mosaic-tile').forEach(el => el.classList.remove('active'));
+              tile.classList.add('active');
+              msgText.textContent = `Cuadro #${num} del corazón: ${note}`;
+            };
+
+            tile.addEventListener('mouseenter', activateTile);
+            tile.addEventListener('click', activateTile);
           } else {
-            const sp = SPACER_TILE_MESSAGES[spacerCounter % SPACER_TILE_MESSAGES.length];
-            spacerCounter++;
-            html += `
-              <div
-                id="${tileId}"
-                tabindex="0"
-                role="button"
-                aria-label="${escapeAttr(sp.label)}: ${escapeAttr(sp.msg)}"
-                onmouseenter="revealMosaicTile('${tileId}', '${escapeJs(sp.emoji)}', '${escapeJs(sp.label)}', '${escapeJs(sp.msg)}')"
-                onclick="revealMosaicTile('${tileId}', '${escapeJs(sp.emoji)}', '${escapeJs(sp.label)}', '${escapeJs(sp.msg)}')"
-                class="mosaic-tile is-spacer"
-              >
-                <span class="text-xs sm:text-sm opacity-75">${sp.emoji}</span>
-              </div>
-            `;
+            tile.className = 'mosaic-tile is-spacer';
+            tile.setAttribute('aria-label', 'Espacio del mosaico');
+            tile.innerHTML = `<span class="text-[10px] text-purple-400/40">✦</span>`;
+            tile.addEventListener('click', () => {
+              grid.querySelectorAll('.mosaic-tile').forEach(el => el.classList.remove('active'));
+              tile.classList.add('active');
+              msgText.textContent = '💜 Toca los cuadros iluminados que dibujan el corazón para leer cada dedicatoria.';
+            });
           }
+
+          grid.appendChild(tile);
         }
       }
-
-      grid.innerHTML = html;
     }
 
-    function revealMosaicTile(tileId, emoji, label, message) {
-      document.querySelectorAll('.mosaic-tile').forEach((el) => el.classList.remove('active'));
-      const tile = document.getElementById(tileId);
-      if (tile) tile.classList.add('active');
-
-      const msgText = document.getElementById('mosaicMessageText');
-      if (msgText) {
-        msgText.textContent = `${emoji} ${label}: "${message}"`;
-      }
-    }
-
-    /* =====================================================================
-       MANEJO DE VIDEO "HASTA QUE TE ENCONTRE"
-       ===================================================================== */
-    let currentObjectVideoUrl = null;
-
-    function onSpecialVideoLoaded() {
-      const videoEl = document.getElementById('specialLoveVideo');
-      const placeholder = document.getElementById('videoPlaceholderOverlay');
-      if (videoEl) videoEl.classList.remove('hidden');
-      if (placeholder) placeholder.classList.add('hidden');
-    }
-
-    function onSpecialVideoError() {
-      const videoEl = document.getElementById('specialLoveVideo');
-      const placeholder = document.getElementById('videoPlaceholderOverlay');
-      if (videoEl) videoEl.classList.add('hidden');
-      if (placeholder) placeholder.classList.remove('hidden');
-    }
-
-    function handleCustomVideoUpload(event) {
-      const file = event.target && event.target.files ? event.target.files[0] : null;
-      if (!file) return;
-
-      const videoEl = document.getElementById('specialLoveVideo');
-      const statusText = document.getElementById('videoStatusText');
-      if (!videoEl) return;
-
-      if (currentObjectVideoUrl) {
-        URL.revokeObjectURL(currentObjectVideoUrl);
-      }
-
-      currentObjectVideoUrl = URL.createObjectURL(file);
-      videoEl.src = currentObjectVideoUrl;
-      videoEl.load();
-
-      if (statusText) {
-        statusText.textContent = `Cargando "${file.name}"...`;
-      }
-    }
-
-    /* =====================================================================
-       UTILIDADES DE ESCAPE DE TEXTO
-       ===================================================================== */
+    /* =========================================================
+       UTILIDADES DE SEGURIDAD HTML
+       ========================================================= */
     function escapeHtml(str) {
-      return String(str)
+      return String(str || '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -1854,32 +1603,33 @@
       return escapeHtml(str).replace(/'/g, '&#39;');
     }
 
-    function escapeJs(str) {
-      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-    }
-
-    /* =====================================================================
+    /* =========================================================
        INICIALIZACIÓN GENERAL
-       ===================================================================== */
-    window.addEventListener('resize', resizeFallingHeartsCanvas);
-
-    window.addEventListener('DOMContentLoaded', () => {
-      resizeFallingHeartsCanvas();
-      initHeartPhrasesRing();
-      animateFallingHearts();
-
-      loadLetters();
-      renderLettersSection();
-
-      loadBook();
-      renderBookSection(false);
-
-      updateRelationshipCounter();
-      setInterval(updateRelationshipCounter, 1000);
-      renderMonthsCalendar();
-
-      renderMosaicHeart();
+       ========================================================= */
+    window.addEventListener('resize', () => {
+      resizeHeartsCanvas();
+      positionHeartPhrases();
     });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && activeLetterId !== null) {
+        closeLetterWithAnimation();
+      }
+    });
+
+    initFallingHearts();
+    animateFallingHearts();
+    buildHeartPhrases();
+    startHeartPhrasesLoop();
+
+    renderLettersSelector();
+    renderBookPage();
+
+    updateRelationshipCounter();
+    setInterval(updateRelationshipCounter, 1000);
+    renderMonthsCalendar();
+
+    renderMosaicHeart();
   </script>
 </body>
 </html>
